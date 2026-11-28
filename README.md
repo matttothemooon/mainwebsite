@@ -21,6 +21,7 @@ app/admin                    /admin
 app/api/admin/*              admin-only routes (profile, Twitch/Discord/Spotify connect, uploads, ...)
 app/api/auth/*               Discord login
 app/mod-kit/route.js         short link to the mod help Discord server
+app/img, app/i, api/img      private image uploader (upload key from the admin panel) and image links
 
 components/                  page pieces; AdminPanel.jsx is the whole editor
 lib/storage.js               profile storage and validation

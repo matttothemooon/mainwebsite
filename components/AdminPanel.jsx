@@ -52,6 +52,7 @@ export default function AdminPanel() {
   const [twitchCallbackUrl, setTwitchCallbackUrl] = useState("");
   const [discordConnection, setDiscordConnection] = useState(null);
   const [spotifyInfo, setSpotifyInfo] = useState(null); // { enabled, connection, callbackUrl }
+  const [imageKey, setImageKey] = useState("");
   const [discordServers, setDiscordServers] = useState(null);
   const [photoCheck, setPhotoCheck] = useState(null); // { running, summary, problems }
   const [guestbookWaiting, setGuestbookWaiting] = useState(0);
@@ -83,6 +84,7 @@ export default function AdminPanel() {
         setDiscordConnection(data.discordConnection || null);
         setDiscordServers(data.discordServers || null);
         setSpotifyInfo(data.spotify || null);
+        setImageKey(data.imageUploadKey || "");
 
         // Result of coming back from Discord's or Twitch's sign-in page.
         const query = new URLSearchParams(window.location.search);
@@ -160,7 +162,7 @@ export default function AdminPanel() {
 
   useEffect(() => {
     if (state !== "ready") return;
-    const sections = ["profile", "links", "mods-active", "mods-past", "discord", "work", "pages", "gear", "downloads", "apps", "faq", "guestbook", "haste"]
+    const sections = ["profile", "links", "mods-active", "mods-past", "discord", "work", "pages", "gear", "downloads", "apps", "faq", "images", "guestbook", "haste"]
       .map((id) => document.getElementById(id))
       .filter(Boolean);
     const observer = new IntersectionObserver(
@@ -439,6 +441,9 @@ export default function AdminPanel() {
             </AdminNavLink>
             <AdminNavLink href="#faq" icon="faq" active={activeSection === "faq"} onClick={() => setActiveSection("faq")}>
               FAQ
+            </AdminNavLink>
+            <AdminNavLink href="#images" icon="image" active={activeSection === "images"} onClick={() => setActiveSection("images")}>
+              Images
             </AdminNavLink>
             <AdminNavLink
               href="#guestbook"
@@ -916,6 +921,7 @@ export default function AdminPanel() {
       <DownloadsSection profile={profile} edit={edit} onStatus={setStatus} />
       <AppsSection profile={profile} edit={edit} />
       <FaqSection profile={profile} edit={edit} />
+      <ImagesSection uploadKey={imageKey} onStatus={setStatus} />
 
       <GuestbookSection onStatus={setStatus} onWaiting={setGuestbookWaiting} />
 
@@ -1328,6 +1334,57 @@ function FaqSection({ profile, edit }) {
   );
 }
 
+/* ---------- images ---------- */
+
+function ImagesSection({ uploadKey, onStatus }) {
+  if (!uploadKey) return null;
+  // The panel only renders in the browser, after the profile has loaded.
+  const origin = typeof window === "undefined" ? "" : window.location.origin;
+  const link = `${origin}/img#k=${uploadKey}`;
+  const copy = (text) => navigator.clipboard?.writeText(text).then(() => onStatus({ text: "copied", kind: "ok" }));
+  const sharex = () => {
+    const config = {
+      Version: "15.0.0",
+      Name: "mattothemoon",
+      DestinationType: "ImageUploader",
+      RequestMethod: "POST",
+      RequestURL: `${origin}/api/img`,
+      Headers: { "x-upload-key": uploadKey },
+      Body: "MultipartFormData",
+      FileFormName: "file",
+      URL: "{json:url}",
+      DeletionURL: "{json:deleteUrl}",
+      ErrorMessage: "{json:error}",
+    };
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(config, null, 2)], { type: "application/json" }));
+    a.download = "mattothemoon.sxcu";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  };
+  return (
+    <section className="section" id="images">
+      <h2 className="section__title">images</h2>
+      <p className="hint" style={{ marginBottom: "var(--gap-sm)" }}>
+        Your image uploader at /img. Open this private link once on each device (bookmark it); after that /img works
+        there without signing in. Anyone with the key can upload, so don&apos;t share it.
+      </p>
+      <div className="twitch-connect">
+        <span className="twitch-connect__url">
+          <code>{link}</code>{" "}
+          <button className="btn btn--icon" type="button" onClick={() => copy(link)}>copy</button>
+        </span>
+        <a className="btn btn--primary" href={link} target="_blank" rel="noopener noreferrer">open uploader</a>
+        <button className="btn" type="button" onClick={sharex}>download ShareX config</button>
+      </div>
+      <p className="hint">
+        ShareX: double-click the downloaded file to add it, then pick &ldquo;mattothemoon&rdquo; as your custom image
+        uploader. Screenshots then upload here and the link is copied. The key changes only if SESSION_SECRET does.
+      </p>
+    </section>
+  );
+}
+
 /* ---------- spotify ---------- */
 
 function SpotifyConnect({ info, setInfo, setStatus, dirty }) {
@@ -1595,6 +1652,7 @@ function AdminIcon({ name }) {
     socials: <><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.7 10.7 6.6-4.4m-6.6 7 6.6 4.4" /></>,
     mods: <><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="10" cy="7" r="4" /><path d="M20 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8" /></>,
     guides: <><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" /></>,
+    image: <><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="9" cy="10" r="2" /><path d="m21 16-5-5-9 9" /></>,
     download: <><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></>,
     apps: <><rect x="4" y="4" width="7" height="7" rx="1.5" /><rect x="13" y="4" width="7" height="7" rx="1.5" /><rect x="4" y="13" width="7" height="7" rx="1.5" /><rect x="13" y="13" width="7" height="7" rx="1.5" /></>,
     faq: <><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01" /></>,
