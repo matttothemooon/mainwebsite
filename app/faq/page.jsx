@@ -18,7 +18,7 @@ export default async function FaqPage() {
 
   return (
     <SiteShell current="faq">
-      <PageHeader eyebrow="FAQ" title="Questions people ask">
+      <PageHeader title="Questions people ask">
         <p className="page-head__lede">The things I get asked most. Don&apos;t see yours? Ask me on Discord.</p>
       </PageHeader>
 
@@ -26,7 +26,7 @@ export default async function FaqPage() {
         {faq.length ? (
           <div className="faq">
             {faq.map((f, i) => (
-              <details className="faq__item" key={i} data-reveal open={i === 0}>
+              <details className="faq__item" key={i} open={i === 0}>
                 <summary>{f.q}</summary>
                 <div className="faq__a">
                   <PageContent content={f.a} />

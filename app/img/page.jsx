@@ -7,7 +7,7 @@ export const metadata = { title: "Images · mattothemoon", robots: { index: fals
 export default function ImagesPage() {
   return (
     <SiteShell>
-      <PageHeader eyebrow="Images" title="Upload an image">
+      <PageHeader title="Upload an image">
         <p className="page-head__lede">Upload a screenshot and get a short link to share.</p>
       </PageHeader>
       <div className="sec sec--tight">

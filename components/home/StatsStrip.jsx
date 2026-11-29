@@ -1,13 +1,14 @@
-export default function StatsStrip({ stats, className = "", style }) {
+// The numbers under the bio, as one line of text.
+export default function StatsStrip({ stats, className = "" }) {
   if (!stats?.length) return null;
   return (
-    <dl className={`stats ${className}`.trim()} style={style}>
-      {stats.map((stat) => (
-        <div className="stats__item" key={stat.label}>
-          <dt>{stat.label}</dt>
-          <dd>{stat.value}</dd>
-        </div>
+    <p className={`stats ${className}`.trim()}>
+      {stats.map((stat, i) => (
+        <span key={stat.label}>
+          {i > 0 && <span className="stats__sep" aria-hidden="true"> · </span>}
+          <b>{stat.value}</b> {stat.label}
+        </span>
       ))}
-    </dl>
+    </p>
   );
 }

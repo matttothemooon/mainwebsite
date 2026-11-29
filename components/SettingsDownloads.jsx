@@ -30,7 +30,7 @@ export default function SettingsDownloads({ items }) {
   return (
     <div className="dl">
       {items.map((d) => (
-        <div className="card dl__item" key={d.id} data-reveal>
+        <div className="card dl__item" key={d.id}>
           <div className="dl__head">
             <div>
               <h3>{d.title}</h3>

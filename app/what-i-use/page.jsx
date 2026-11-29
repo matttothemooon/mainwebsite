@@ -3,7 +3,6 @@ import { getProfile } from "@/lib/storage";
 import GearGuide from "@/components/GearGuide";
 import PageContent from "@/components/PageContent";
 import SiteShell, { PageHeader } from "@/components/site/SiteShell";
-import Arrow from "@/components/site/Arrow";
 import SettingsDownloads from "@/components/SettingsDownloads";
 import Recommendations from "@/components/Recommendations";
 
@@ -30,73 +29,62 @@ export default async function WhatIUsePage() {
 
   return (
     <SiteShell current="tools">
-      <PageHeader eyebrow="Tools" title="What I use">
+      <PageHeader title="What I use">
         <p className="page-head__lede">The tools, settings, apps and gear I use and recommend.</p>
       </PageHeader>
 
       <section className="sec sec--tight" aria-labelledby="free-tools-heading">
-        <h2 id="free-tools-heading" className="sec-title sec-title--sm" data-reveal>Free mod tools</h2>
+        <h2 id="free-tools-heading" className="sec-title sec-title--sm">Free mod tools</h2>
         <div className="guides">
-          <a className="card guide" href="/blocked-terms" data-reveal>
-            <span className="guide__kind">Twitch &amp; Discord</span>
+          <a className="card guide" href="/blocked-terms">
             <h3>Blocked-terms generator</h3>
             <p>Turn a word into the spellings people use to dodge filters, ready to paste into Blocked Terms or AutoMod.</p>
-            <span className="cta">Open the tool <Arrow /></span>
           </a>
-          <a className="card guide" href="/commands" data-reveal style={{ "--d": "70ms" }}>
-            <span className="guide__kind">Twitch · Fossabot · Nightbot</span>
+          <a className="card guide" href="/commands">
             <h3>Mod command cheat sheet</h3>
-            <p>Every moderation command worth knowing, searchable, with copy buttons.</p>
-            <span className="cta">Open the cheat sheet <Arrow /></span>
+            <p>Twitch, Fossabot and Nightbot mod commands you can search and copy.</p>
           </a>
-          <a className="card guide" href="/raffle" data-reveal style={{ "--d": "140ms" }}>
-            <span className="guide__kind">Twitch</span>
+          <a className="card guide" href="/raffle">
             <h3>Chat raffle</h3>
-            <p>Run a giveaway in any Twitch chat: people type a keyword to enter, then draw a winner.</p>
-            <span className="cta">Start a raffle <Arrow /></span>
+            <p>People type a keyword in chat to enter, then you draw a winner.</p>
           </a>
           {discordServer && (
-            <a className="card guide" href={discordServer} target="_blank" rel="noopener noreferrer" data-reveal style={{ "--d": "140ms" }}>
-              <span className="guide__kind">Discord</span>
+            <a className="card guide" href={discordServer} target="_blank" rel="noopener noreferrer">
               <h3>Join my Discord</h3>
-              <p>Got a modding question or need a hand with your community? Ask in my Discord server.</p>
-              <span className="cta">Join the server <Arrow /></span>
+              <p>Ask modding questions in my Discord server.</p>
             </a>
           )}
-          <a className="card guide" href="/haste" data-reveal style={{ "--d": "210ms" }}>
-            <span className="guide__kind">Sharing</span>
+          <a className="card guide" href="/haste">
             <h3>Haste</h3>
             <p>Paste logs, configs or code and share a short link that expires on its own.</p>
-            <span className="cta">Open Haste <Arrow /></span>
           </a>
         </div>
       </section>
 
       {downloads.length > 0 && (
         <section className="sec sec--tight" id="settings" aria-labelledby="settings-heading">
-          <h2 id="settings-heading" className="sec-title sec-title--sm" data-reveal>My settings</h2>
-          <p className="sec-lede" data-reveal>Copy my setup. Steps for importing are under each file.</p>
+          <h2 id="settings-heading" className="sec-title sec-title--sm">My settings</h2>
+          <p className="sec-lede">Import steps are under each file.</p>
           <SettingsDownloads items={downloads} />
         </section>
       )}
 
       {recommendations.length > 0 && (
         <section className="sec sec--tight" id="apps" aria-labelledby="apps-heading">
-          <h2 id="apps-heading" className="sec-title sec-title--sm" data-reveal>Bots &amp; apps I recommend</h2>
+          <h2 id="apps-heading" className="sec-title sec-title--sm">Bots &amp; apps I recommend</h2>
           <Recommendations items={recommendations} />
         </section>
       )}
 
       {guides.length > 0 && (
         <section className="sec sec--tight" id="guides" aria-labelledby="guides-heading">
-          <h2 id="guides-heading" className="sec-title sec-title--sm" data-reveal>Guides</h2>
+          <h2 id="guides-heading" className="sec-title sec-title--sm">Guides</h2>
           <div className="guides">
             {guides.map((page, i) => (
-              <a className="card guide" href={`/pages/${page.slug}`} key={page.slug} data-reveal style={{ "--d": `${i * 70}ms` }}>
+              <a className="card guide" href={`/pages/${page.slug}`} key={page.slug}>
                 <span className="guide__kind">{page.category || "Guide"}</span>
                 <h3>{page.title}</h3>
                 {page.description && <p>{page.description}</p>}
-                <span className="cta">Read guide <Arrow /></span>
               </a>
             ))}
           </div>
@@ -105,9 +93,9 @@ export default async function WhatIUsePage() {
 
       {moderationResources && (
         <section className="sec sec--tight" aria-labelledby="recommended-tools-heading">
-          <h2 id="recommended-tools-heading" className="sec-title sec-title--sm" data-reveal>Mod tools I recommend</h2>
-          <p className="sec-lede" data-reveal>Helpful resources for moderating on Twitch and Discord.</p>
-          <div className="card link-card" data-reveal>
+          <h2 id="recommended-tools-heading" className="sec-title sec-title--sm">Mod tools I recommend</h2>
+          <p className="sec-lede">Helpful resources for moderating on Twitch and Discord.</p>
+          <div className="card link-card">
             <PageContent content={moderationResources.content} />
           </div>
         </section>
@@ -115,7 +103,7 @@ export default async function WhatIUsePage() {
 
       {gearCount > 0 && (
         <section className="sec sec--tight" id="setup" aria-labelledby="setup-heading">
-          <h2 id="setup-heading" className="sec-title sec-title--sm" data-reveal>My setup</h2>
+          <h2 id="setup-heading" className="sec-title sec-title--sm">My setup</h2>
           <GearGuide gear={profile.gear} />
         </section>
       )}

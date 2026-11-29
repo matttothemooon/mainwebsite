@@ -16,13 +16,13 @@ export const metadata = {
 export default function RafflePage() {
   return (
     <SiteShell current="tools">
-      <PageHeader eyebrow="Free mod tool" title="Twitch chat raffle" back={{ href: "/what-i-use", label: "Tools" }}>
+      <PageHeader title="Twitch chat raffle" back={{ href: "/what-i-use", label: "Tools" }}>
         <p className="page-head__lede">
           Pick a channel and a keyword. Everyone who types it in chat is entered, then draw a winner and watch
           whether they answer.
         </p>
       </PageHeader>
-      <div className="sec sec--tight" data-reveal>
+      <div className="sec sec--tight">
         <RaffleTool clientId={process.env.TWITCH_CLIENT_ID || ""} />
       </div>
       <p className="sec-lede bt__privacy">

@@ -8,7 +8,7 @@ export default function DiscordServers({ servers = [] }) {
   return (
     <ul className="dc-grid">
       {servers.map((s, i) => (
-        <li key={s.id} data-reveal style={{ "--d": `${Math.min(i * 30, 300)}ms` }}>
+        <li key={s.id}>
           <div className="card dc">
             <span className="dc__icon">
               {s.icon ? (

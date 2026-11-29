@@ -2,11 +2,9 @@
 .gear-shelf { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 40px; margin-top: 18px; }
 .gear-shelf__category h2 {
   margin: 0 0 6px;
-  color: var(--text-dim);
-  font-size: 0.78rem;
+  color: var(--pf-text);
+  font-size: 16px;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 
 .gear-list { margin: 0; padding: 0; list-style: none; }
@@ -120,7 +118,7 @@ a.gear-row__name:hover > svg { transform: translate(2px, -2px); }
 }
 @media (max-width: 420px) {
   .gear-row { grid-template-columns: 1fr; gap: 4px; }
-  .gear-row__label { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; }
+  .gear-row__label { font-size: 0.8rem; }
 }
 
 /* Settings downloads */
@@ -146,7 +144,7 @@ a.gear-row__name:hover > svg { transform: translate(2px, -2px); }
 
 /* Bots & apps */
 .recs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 40px; margin-top: 18px; }
-.recs__group h3 { margin: 0 0 6px; color: var(--pf-muted); font-family: var(--pf-mono); font-size: 12px; font-weight: 500; text-transform: lowercase; }
+.recs__group h3 { margin: 0 0 6px; font-size: 16px; font-weight: 600; }
 .recs__group ul { margin: 0; padding: 0; list-style: none; }
 .recs__group li { display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--pf-line); }
 .recs__group a { display: inline-flex; align-items: center; gap: 6px; width: fit-content; }

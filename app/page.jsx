@@ -7,10 +7,8 @@ import LinkIcon from "@/components/LinkIcon";
 import DiscordDm from "@/components/site/DiscordDm";
 import PresenceProvider from "@/components/PresenceProvider";
 import DiscordAvatar from "@/components/DiscordAvatar";
-import RotatingRole from "@/components/home/RotatingRole";
 import NowPlaying from "@/components/home/NowPlaying";
 import DiscordName from "@/components/home/DiscordName";
-import Reveal from "@/components/home/Reveal";
 import StreamerGrid from "@/components/home/StreamerGrid";
 import LiveProvider from "@/components/home/LiveProvider";
 import { LiveAvatar, LiveBanner } from "@/components/home/SelfLive";
@@ -37,18 +35,6 @@ export async function generateMetadata() {
 
 
 
-const ARROW = (
-  <svg className="arrow" viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
-
-const VERIFIED = (
-  <svg className="verified" viewBox="0 0 24 24" aria-label="verified" role="img">
-    <path fill="currentColor" d="m23 12-2.4-2.8.3-3.7-3.6-.8-1.9-3.2L12 2.9 8.6 1.5 6.7 4.7l-3.6.8.3 3.7L1 12l2.4 2.8-.3 3.7 3.6.8 1.9 3.2 3.4-1.4 3.4 1.4 1.9-3.2 3.6-.8-.3-3.7L23 12Zm-12.9 4.7-3.8-3.8 1.4-1.4 2.4 2.4 6.1-6.1 1.4 1.4-7.5 7.5Z" />
-  </svg>
-);
-
 const titleCase = (s) => s.replace(/\b\w/g, (c) => c.toUpperCase());
 
 export default async function Home() {
@@ -71,14 +57,12 @@ export default async function Home() {
 
   return (
     <div className="pf">
-      <Reveal />
-
       <LiveProvider initialChannels={liveChannels}>
       <PresenceProvider>
         <TopNav current="home" />
 
         <main className="pf-col">
-          <div className="banner h-in" style={{ "--d": "0ms" }}>
+          <div className="banner">
             <span className="banner__logo" role="img" aria-label={profile.name}>
               <span className="banner__word">mattothemoon</span>
               <span className="banner__sheen" aria-hidden="true" />
@@ -87,26 +71,15 @@ export default async function Home() {
 
           <header className="hero">
             <div className="hero__main">
-              <p className="hero__eyebrow h-in" style={{ "--d": "0ms" }}>
-                {profile.bio || "Community mod & streamer"}
-              </p>
-              <h1 className="hero-name h-in" style={{ "--d": "60ms" }}>
-                {profile.name}
-                {VERIFIED}
-              </h1>
-              {profile.home?.roles?.length > 0 && (
-                <p className="hero-role h-in" style={{ "--d": "120ms" }}>
-                  <span className="hero-role__pre">I&apos;m a</span>
-                  <RotatingRole roles={profile.home.roles} />
-                </p>
-              )}
+              <h1 className="hero-name">{profile.name}</h1>
+              {profile.bio && <p className="hero__sub">{profile.bio}</p>}
               {profile.about && (
-                <div className="hero-bio h-in" style={{ "--d": "180ms" }}>
+                <div className="hero-bio">
                   <p>{profile.about.replaceAll("{years}", profile.stats?.yearsModding ?? "")}</p>
                 </div>
               )}
               {socials.length > 0 && (
-                <ul className="socials h-in" style={{ "--d": "240ms" }}>
+                <ul className="socials">
                   {socials.map((link, i) => {
                     const external = !link.url.startsWith("/");
                     return (
@@ -126,7 +99,7 @@ export default async function Home() {
               )}
             </div>
 
-            <aside className="hero-card h-in" style={{ "--d": "120ms" }} aria-label="Profile">
+            <aside className="hero-card" aria-label="Profile">
               <LiveAvatar login={myLogin}>
                 <DiscordAvatar />
               </LiveAvatar>
@@ -145,14 +118,14 @@ export default async function Home() {
             </aside>
           </header>
 
-          <StatsStrip stats={stats} className="h-in" style={{ "--d": "300ms" }} />
+          <StatsStrip stats={stats} />
 
           <LiveBanner login={myLogin} />
 
           {work.services?.length > 0 && (
             <section className="sec" aria-labelledby="do-title">
-              <h2 id="do-title" className="sec-title" data-reveal>What I do</h2>
-              <p className="do-line" data-reveal>
+              <h2 id="do-title" className="sec-title">What I do</h2>
+              <p className="do-line">
                 {work.services.map((sv, i) => (
                   <span key={sv.title}>
                     {i > 0 && <span className="do-line__sep" aria-hidden="true">/</span>}
@@ -160,7 +133,7 @@ export default async function Home() {
                   </span>
                 ))}
               </p>
-              <a className="more-link" href="/work" data-reveal>Work with me {ARROW}</a>
+              <a className="more-link" href="/work">Work with me</a>
             </section>
           )}
 
@@ -169,22 +142,21 @@ export default async function Home() {
               <StreamerGrid
                 communities={communities}
                 activeCount={active.length}
-                tags={profile.home?.tags || []}
               />
             </section>
           )}
 
           {servers.length > 0 && (
             <section id="discord" className="sec" aria-labelledby="dc-title">
-              <h2 id="dc-title" className="sec-title" data-reveal>Discord servers I help run</h2>
-              <p className="sec-lede" data-reveal>Live member counts from Discord.</p>
+              <h2 id="dc-title" className="sec-title">Discord servers I help run</h2>
+              <p className="sec-lede">Live member counts from Discord.</p>
               <DiscordServers servers={servers} />
             </section>
           )}
 
 
           <section id="contact" className="sec" aria-labelledby="contact-title">
-            <h2 id="contact-title" className="sec-title" data-reveal>Get in touch</h2>
+            <h2 id="contact-title" className="sec-title">Get in touch</h2>
             <DiscordDm links={links} />
           </section>
         </main>

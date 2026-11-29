@@ -14,7 +14,7 @@
 .cmd__tool { padding: 6px 14px; border: 1px solid var(--pf-line-hi); border-radius: 999px; background: none; color: var(--pf-muted); font: inherit; font-size: 13px; cursor: pointer; }
 .cmd__tool:hover { color: var(--pf-text); }
 .cmd__tool.is-on { background: rgba(255, 255, 255, .1); color: var(--pf-text); border-color: rgba(255, 255, 255, .25); }
-.cmd__group h2 { margin: 30px 0 10px; color: var(--pf-muted); font-family: var(--font-sans), sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.cmd__group h2 { margin: 30px 0 10px; font-size: 17px; font-weight: 600; }
 .cmd__group ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .cmd__row { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 14px 16px; }
 .cmd__main { min-width: 0; }

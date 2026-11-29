@@ -29,14 +29,12 @@
   transition: color .2s;
 }
 .page-head__back:hover { color: var(--pf-text); }
-.page-head__eyebrow { margin: 0 0 12px; color: var(--pf-muted); font-family: var(--pf-mono); font-size: 13px; letter-spacing: .04em; text-transform: lowercase; }
-.page-head__eyebrow::before { content: "> "; color: var(--pf-soft); }
-.page-head h1 { max-width: 20ch; font-size: clamp(40px, 7.5vw, 64px); font-weight: 700; letter-spacing: -.05em; line-height: 1; }
-.page-head__lede { max-width: 60ch; margin: 18px 0 0; color: var(--pf-soft); font-size: 17px; line-height: 1.7; }
+.page-head h1 { max-width: 24ch; font-size: clamp(30px, 5vw, 40px); font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
+.page-head__lede { max-width: 60ch; margin: 12px 0 0; color: var(--pf-soft); font-size: 16px; line-height: 1.7; }
 
 /* Smaller section titles inside a page (e.g. guide categories). */
-.sec--tight { padding-top: 64px; }
-.sec-title--sm { font-size: clamp(24px, 4.5vw, 30px); }
+.sec--tight { padding-top: 48px; }
+.sec-title--sm { font-size: 20px; }
 .sec-count { margin-left: 10px; color: var(--pf-muted); font-family: var(--font-sans), sans-serif; font-size: 15px; font-weight: 500; letter-spacing: 0; }
 
 /* ---------- guide text (components/PageContent) ---------- */

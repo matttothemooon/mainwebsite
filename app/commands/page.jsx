@@ -16,13 +16,13 @@ export const metadata = {
 export default function CommandsPage() {
   return (
     <SiteShell current="tools">
-      <PageHeader eyebrow="Free mod tool" title="Mod command cheat sheet" back={{ href: "/what-i-use", label: "Tools" }}>
+      <PageHeader title="Mod command cheat sheet" back={{ href: "/what-i-use", label: "Tools" }}>
         <p className="page-head__lede">
           The Twitch, Fossabot and Nightbot commands mods actually use, in one searchable list. Replace{" "}
           <code>username</code> and the example values with your own.
         </p>
       </PageHeader>
-      <div className="sec sec--tight" data-reveal>
+      <div className="sec sec--tight">
         <CommandSheet commands={COMMANDS} sources={SOURCES} groups={GROUPS} />
       </div>
       <p className="sec-lede cmd__sources">

@@ -11,7 +11,7 @@ export default function Recommendations({ items }) {
   return (
     <div className="recs">
       {groups.map((g) => (
-        <div className="recs__group" key={g.name} data-reveal>
+        <div className="recs__group" key={g.name}>
           <h3>{g.name}</h3>
           <ul>
             {g.items.map((r) => (

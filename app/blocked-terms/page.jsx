@@ -15,13 +15,13 @@ export const metadata = {
 export default function BlockedTermsPage() {
   return (
     <SiteShell current="tools">
-      <PageHeader eyebrow="Free mod tool" title="Blocked-terms generator" back={{ href: "/what-i-use", label: "Tools" }}>
+      <PageHeader title="Blocked-terms generator" back={{ href: "/what-i-use", label: "Tools" }}>
         <p className="page-head__lede">
           Type a word and get the spellings people use to get around filters, like sc4m, s c a m or ѕсаm with
           look-alike letters. Copy them into Twitch Blocked Terms, Discord AutoMod, Fossabot or Chatterino.
         </p>
       </PageHeader>
-      <div className="sec sec--tight" data-reveal>
+      <div className="sec sec--tight">
         <BlockedTermsTool />
       </div>
       <p className="sec-lede bt__privacy">Runs entirely in your browser. Nothing you type is sent anywhere.</p>

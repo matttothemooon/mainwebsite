@@ -16,24 +16,24 @@ export default async function GuestbookPage() {
 
   return (
     <SiteShell>
-      <PageHeader eyebrow="Guestbook" title="Sign the guestbook">
+      <PageHeader title="Sign the guestbook">
         <p className="page-head__lede">Say hi, leave a note, shout out your community. Every message goes through the mod queue first.</p>
       </PageHeader>
 
       <section className="sec sec--tight" aria-label="Write a message">
-        <div data-reveal>
+        <div>
           <GuestbookForm maxName={MAX_NAME} maxMessage={MAX_MESSAGE} configured={isConfigured()} />
         </div>
       </section>
 
       <section className="sec sec--tight" aria-labelledby="gb-title">
-        <h2 id="gb-title" className="sec-title sec-title--sm" data-reveal>
+        <h2 id="gb-title" className="sec-title sec-title--sm">
           Messages<span className="sec-count">{entries.length}</span>
         </h2>
         {entries.length ? (
           <ul className="gb-list">
             {entries.map((e, i) => (
-              <li key={e.id} className="card gb-entry" data-reveal style={{ "--d": `${Math.min(i * 40, 280)}ms` }}>
+              <li key={e.id} className="card gb-entry">
                 <span className="gb-entry__ava" aria-hidden="true">{e.name.slice(0, 1).toUpperCase()}</span>
                 <div>
                   <div className="gb-entry__head">
@@ -46,7 +46,7 @@ export default async function GuestbookPage() {
             ))}
           </ul>
         ) : (
-          <p className="sec-lede" data-reveal>No messages yet. Be the first!</p>
+          <p className="sec-lede">No messages yet. Be the first!</p>
         )}
       </section>
     </SiteShell>

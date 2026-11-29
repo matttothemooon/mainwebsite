@@ -567,20 +567,6 @@ export default function AdminPanel() {
           onChange={(modServer) => edit((p) => ({ ...p, modServer }))}
           placeholder="invite code"
         />
-        <ListField
-          id="f-roles"
-          label="rotating roles (one per line)"
-          hint={'Shown one at a time after "I\'m a" under your name. Leave empty to hide that line.'}
-          values={profile.home?.roles || []}
-          onChange={(roles) => edit((p) => ({ ...p, home: { ...p.home, roles } }))}
-        />
-        <ListField
-          id="f-tags"
-          label="streamer section tags (one per line)"
-          hint={'The small pills under "Streamers I work with".'}
-          values={profile.home?.tags || []}
-          onChange={(tags) => edit((p) => ({ ...p, home: { ...p.home, tags } }))}
-        />
         <div className="field">
           <label htmlFor="f-years">years moderating</label>
           <input
@@ -2055,27 +2041,6 @@ function PrefixField({ label, kind, value, onChange, placeholder, full }) {
         />
       </div>
       <span id={`${id}-hint`} className="sr-only">{`Starts with ${p.shown}`}</span>
-    </div>
-  );
-}
-
-// A textarea edited as one item per line. Blank lines are kept while typing
-// and dropped on save by the server.
-function ListField({ id, label, hint, values, onChange }) {
-  const [text, setText] = useState(values.join("\n"));
-  return (
-    <div className="field">
-      <label htmlFor={id}>{label}</label>
-      <textarea
-        id={id}
-        rows={Math.max(3, values.length + 1)}
-        value={text}
-        onChange={(e) => {
-          setText(e.target.value);
-          onChange(e.target.value.split("\n").map((v) => v.trim()).filter(Boolean));
-        }}
-      />
-      {hint && <p className="hint">{hint}</p>}
     </div>
   );
 }
