@@ -12,12 +12,8 @@ import DiscordName from "@/components/home/DiscordName";
 import StreamerGrid from "@/components/home/StreamerGrid";
 import LiveProvider from "@/components/home/LiveProvider";
 import { LiveAvatar, LiveBanner } from "@/components/home/SelfLive";
-import StatsStrip from "@/components/home/StatsStrip";
-import { profileStats } from "@/lib/profileStats";
 import { getLiveStatus, ownLogin, profileLogins } from "@/lib/twitch";
 import { withLiveFollowers } from "@/lib/twitchAuth";
-import { shownServers } from "@/lib/discordConnect";
-import DiscordServers from "@/components/home/DiscordServers";
 
 // Content comes from the profile, so the admin panel keeps controlling it.
 // The admin panel revalidates this path on save.
@@ -32,8 +28,6 @@ export async function generateMetadata() {
     twitter: { card: "summary_large_image" },
   };
 }
-
-
 
 const titleCase = (s) => s.replace(/\b\w/g, (c) => c.toUpperCase());
 
@@ -52,8 +46,6 @@ export default async function Home() {
   const liveChannels = await getLiveStatus(profileLogins(profile));
   const myLogin = ownLogin(profile);
   const work = profile.work || { services: [] };
-  const servers = await shownServers(profile);
-  const stats = profileStats(profile, { servers });
 
   return (
     <div className="pf">
@@ -118,24 +110,7 @@ export default async function Home() {
             </aside>
           </header>
 
-          <StatsStrip stats={stats} />
-
           <LiveBanner login={myLogin} />
-
-          {work.services?.length > 0 && (
-            <section className="sec" aria-labelledby="do-title">
-              <h2 id="do-title" className="sec-title">What I do</h2>
-              <p className="do-line">
-                {work.services.map((sv, i) => (
-                  <span key={sv.title}>
-                    {i > 0 && <span className="do-line__sep" aria-hidden="true">/</span>}
-                    {sv.title}
-                  </span>
-                ))}
-              </p>
-              <a className="more-link" href="/work">Work with me</a>
-            </section>
-          )}
 
           {communities.length > 0 && (
             <section id="streamers" className="sec" aria-labelledby="st-title">
@@ -145,15 +120,6 @@ export default async function Home() {
               />
             </section>
           )}
-
-          {servers.length > 0 && (
-            <section id="discord" className="sec" aria-labelledby="dc-title">
-              <h2 id="dc-title" className="sec-title">Discord servers I help run</h2>
-              <p className="sec-lede">Live member counts from Discord.</p>
-              <DiscordServers servers={servers} />
-            </section>
-          )}
-
 
           <section id="contact" className="sec" aria-labelledby="contact-title">
             <h2 id="contact-title" className="sec-title">Get in touch</h2>

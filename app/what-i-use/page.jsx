@@ -1,7 +1,6 @@
 import "./gear.css";
 import { getProfile } from "@/lib/storage";
 import GearGuide from "@/components/GearGuide";
-import PageContent from "@/components/PageContent";
 import SiteShell, { PageHeader } from "@/components/site/SiteShell";
 import SettingsDownloads from "@/components/SettingsDownloads";
 import Recommendations from "@/components/Recommendations";
@@ -18,10 +17,7 @@ export const metadata = {
 
 export default async function WhatIUsePage() {
   const profile = await getProfile({ fresh: true });
-  const moderationResources = profile.pages?.find(
-    (page) => page.slug === "mod-resources" && page.published
-  );
-  const guides = profile.pages?.filter((page) => page.published && page.slug !== "mod-resources") ?? [];
+  const guides = profile.pages?.filter((page) => page.published) ?? [];
   const discordServer = profile.modServer;
   const downloads = (profile.downloads || []).filter((d) => d.file);
   const recommendations = profile.recommendations || [];
@@ -91,15 +87,6 @@ export default async function WhatIUsePage() {
         </section>
       )}
 
-      {moderationResources && (
-        <section className="sec sec--tight" aria-labelledby="recommended-tools-heading">
-          <h2 id="recommended-tools-heading" className="sec-title sec-title--sm">Mod tools I recommend</h2>
-          <p className="sec-lede">Helpful resources for moderating on Twitch and Discord.</p>
-          <div className="card link-card">
-            <PageContent content={moderationResources.content} />
-          </div>
-        </section>
-      )}
 
       {gearCount > 0 && (
         <section className="sec sec--tight" id="setup" aria-labelledby="setup-heading">

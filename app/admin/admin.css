@@ -837,15 +837,6 @@ body:has(.admin-wrap) {
 .paste-admin li > .btn { grid-area: del; }
 .paste-admin__source { padding: 0; border: 0; background: none; color: #f0b232; font: inherit; text-decoration: underline; cursor: pointer; }
 
-/* Guestbook queue */
-.gb-admin__title { margin: 14px 0 6px; color: var(--text-dim); font-size: 0.72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
-.gb-admin { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.gb-admin li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; }
-.gb-admin b { color: var(--text); }
-.gb-admin p { margin: 4px 0 0; color: var(--text); white-space: pre-line; overflow-wrap: anywhere; font-size: 0.85rem; }
-.gb-admin__meta { color: var(--text-dim); font-size: 0.75rem; }
-.gb-admin__actions { display: flex; flex: none; align-items: flex-start; gap: 6px; }
-
 /* Twitch mod list sync */
 .mod-sync { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin: -8px 0 var(--gap-md, 20px); padding: 12px 16px; border: 1px solid var(--border); border-radius: 10px; background: var(--panel); color: var(--text-dim); font-size: 0.85rem; }
 .mod-sync b { color: var(--text); }

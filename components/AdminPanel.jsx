@@ -55,7 +55,6 @@ export default function AdminPanel() {
   const [imageKey, setImageKey] = useState("");
   const [discordServers, setDiscordServers] = useState(null);
   const [photoCheck, setPhotoCheck] = useState(null); // { running, summary, problems }
-  const [guestbookWaiting, setGuestbookWaiting] = useState(0);
   const [devBypass, setDevBypass] = useState(false);
   const [status, setStatus] = useState({ text: "", kind: "" });
   const [dirty, setDirty] = useState(false);
@@ -162,7 +161,7 @@ export default function AdminPanel() {
 
   useEffect(() => {
     if (state !== "ready") return;
-    const sections = ["profile", "links", "mods-active", "mods-past", "discord", "work", "pages", "gear", "downloads", "apps", "faq", "images", "guestbook", "haste"]
+    const sections = ["profile", "links", "mods-active", "mods-past", "discord", "work", "pages", "gear", "downloads", "apps", "faq", "images", "haste"]
       .map((id) => document.getElementById(id))
       .filter(Boolean);
     const observer = new IntersectionObserver(
@@ -444,14 +443,6 @@ export default function AdminPanel() {
             </AdminNavLink>
             <AdminNavLink href="#images" icon="image" active={activeSection === "images"} onClick={() => setActiveSection("images")}>
               Images
-            </AdminNavLink>
-            <AdminNavLink
-              href="#guestbook"
-              icon="guestbook"
-              active={activeSection === "guestbook"}
-              onClick={() => setActiveSection("guestbook")}
-            >
-              Guestbook{guestbookWaiting > 0 ? ` (${guestbookWaiting})` : ""}
             </AdminNavLink>
             <AdminNavLink
               href="#haste"
@@ -909,8 +900,6 @@ export default function AdminPanel() {
       <FaqSection profile={profile} edit={edit} />
       <ImagesSection uploadKey={imageKey} onStatus={setStatus} />
 
-      <GuestbookSection onStatus={setStatus} onWaiting={setGuestbookWaiting} />
-
       <PastesSection onStatus={setStatus} />
 
       <section className="section" id="pages">
@@ -1292,7 +1281,7 @@ function FaqSection({ profile, edit }) {
     <section className="section" id="faq">
       <h2 className="section__title">faq</h2>
       <p className="hint" style={{ marginBottom: "var(--gap-sm)" }}>
-        Shown on /faq. Answers support links like [Tools page](/what-i-use), **bold** and lists.
+        Shown at the bottom of Work with me. Answers support links like [Tools page](/what-i-use), **bold** and lists.
       </p>
       {items.map((f, i) => (
         <div className="entry" key={i}>
@@ -1432,96 +1421,6 @@ function SpotifyConnect({ info, setInfo, setStatus, dirty }) {
   );
 }
 
-/* ---------- guestbook ---------- */
-
-function GuestbookSection({ onStatus, onWaiting }) {
-  const [data, setData] = useState(null);
-  const [busy, setBusy] = useState(false);
-
-  const load = useCallback(async () => {
-    try {
-      const res = await fetch("/api/admin/guestbook");
-      const json = await res.json();
-      setData(res.ok ? json : { error: json.error || "could not load the guestbook" });
-      onWaiting(json.pending?.length || 0);
-    } catch (err) {
-      setData({ error: err.message });
-    }
-  }, [onWaiting]);
-  useEffect(() => {
-    load();
-  }, [load]);
-
-  async function act(action, entry) {
-    if (action === "delete" && !window.confirm(`Delete the message from ${entry.name}?`)) return;
-    setBusy(true);
-    const res = await fetch("/api/admin/guestbook", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action, id: entry.id }),
-    });
-    const json = await res.json().catch(() => ({}));
-    setBusy(false);
-    onStatus(res.ok ? { text: action === "approve" ? `approved ${entry.name}'s message` : "message deleted", kind: "ok" } : { text: json.error || "failed", kind: "err" });
-    load();
-  }
-
-  const when = (iso) => new Date(iso).toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
-
-  return (
-    <section className="section" id="guestbook">
-      <h2 className="section__title">guestbook</h2>
-      <p className="hint" style={{ marginBottom: "var(--gap-sm)" }}>
-        New messages at <a href="/guestbook" target="_blank" rel="noreferrer">/guestbook</a> wait here until you approve them.
-      </p>
-      {!data && <p className="hint">loading…</p>}
-      {data?.error && <p className="hint">Could not load the guestbook: {data.error}</p>}
-      {data?.configured === false && <p className="hint">The guestbook uses the same Vercel Blob store as pastes; connect one to switch it on.</p>}
-      {data?.pending && (
-        <>
-          <h3 className="gb-admin__title">waiting for review ({data.pending.length})</h3>
-          {data.pending.length ? (
-            <ul className="gb-admin">
-              {data.pending.map((e) => (
-                <li key={e.id}>
-                  <div>
-                    <b>{e.name}</b> <span className="gb-admin__meta">{when(e.createdAt)}</span>
-                    <p>{e.message}</p>
-                  </div>
-                  <div className="gb-admin__actions">
-                    <button className="btn btn--primary" type="button" disabled={busy} onClick={() => act("approve", e)}>approve</button>
-                    <button className="btn btn--icon btn--danger" type="button" title="delete" disabled={busy} onClick={() => act("delete", e)}>×</button>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="hint">Nothing waiting.</p>
-          )}
-          <h3 className="gb-admin__title">on the site ({data.approved.length})</h3>
-          {data.approved.length ? (
-            <ul className="gb-admin">
-              {data.approved.map((e) => (
-                <li key={e.id}>
-                  <div>
-                    <b>{e.name}</b> <span className="gb-admin__meta">{when(e.createdAt)}</span>
-                    <p>{e.message}</p>
-                  </div>
-                  <div className="gb-admin__actions">
-                    <button className="btn btn--icon btn--danger" type="button" title="delete" disabled={busy} onClick={() => act("delete", e)}>×</button>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="hint">No approved messages yet.</p>
-          )}
-        </>
-      )}
-    </section>
-  );
-}
-
 /* ---------- pastes (/haste) ---------- */
 
 function PastesSection({ onStatus }) {
@@ -1643,7 +1542,6 @@ function AdminIcon({ name }) {
     apps: <><rect x="4" y="4" width="7" height="7" rx="1.5" /><rect x="13" y="4" width="7" height="7" rx="1.5" /><rect x="4" y="13" width="7" height="7" rx="1.5" /><rect x="13" y="13" width="7" height="7" rx="1.5" /></>,
     faq: <><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01" /></>,
     gear: <><circle cx="12" cy="12" r="3" /><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.4-2.4L7.3 15a8 8 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a8 8 0 0 1-.1 2Z" /></>,
-    guestbook: <><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5v-17Z" /><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M9 7h7M9 11h5" /></>,
     haste: <><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2" /><rect x="8" y="2" width="8" height="4" rx="1" /><path d="M8 12h8M8 16h5" /></>,
     discord: <><path d="M8 4.5c-1.6.3-3 .8-4.2 1.5C2 9 1.6 12 2 15c1.3 1 2.8 1.7 4.4 2.2l1-1.7M16 4.5c1.6.3 3 .8 4.2 1.5C22 9 22.4 12 22 15c-1.3 1-2.8 1.7-4.4 2.2l-1-1.7" /><path d="M7 16c3.3 1.3 6.7 1.3 10 0" /><circle cx="9" cy="11.5" r="1.3" /><circle cx="15" cy="11.5" r="1.3" /></>,
     work: <><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18" /></>,

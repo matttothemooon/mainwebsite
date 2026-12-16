@@ -1,13 +1,13 @@
 # mainwebsite
 
 Personal site for [mattothemoon.xyz](https://mattothemoon.xyz): profile, mod list, guides, free mod tools, gear,
-a "work with me" page, a paste bin and a guestbook, all edited from a Discord-locked admin panel.
+a "work with me" page with an FAQ, a paste bin, a Twitch chat raffle and an image uploader, all edited from a Discord-locked admin panel.
 
 ## Stack
 
 - Next.js 16 (App Router) + React 19, on Vercel
 - Profile data in `data/profile.json`, read and written through the GitHub Contents API
-- Vercel Blob for pastes and the guestbook
+- Vercel Blob for pastes, settings files and images
 - Discord OAuth for the admin login, limited to an allowlist of Discord user IDs
 - Lanyard for Discord presence; optional Twitch and Spotify connections
 
@@ -15,7 +15,7 @@ a "work with me" page, a paste bin and a guestbook, all edited from a Discord-lo
 
 ```
 app/page.jsx                 homepage
-app/work, what-i-use, ...    the other pages (Work with me, Tools, guides, haste, guestbook,
+app/work, what-i-use, ...    the other pages (Work with me, Tools, guides, haste, raffle,
                              blocked-terms, commands)
 app/admin                    /admin
 app/api/admin/*              admin-only routes (profile, Twitch/Discord/Spotify connect, uploads, ...)
@@ -30,7 +30,7 @@ lib/seal.js                  encrypts saved OAuth refresh tokens
 lib/twitch.js, twitchAuth.js Twitch app token, live status, follower counts, mod sync
 lib/discordConnect.js        Discord servers you're staff in
 lib/spotify.js               Spotify now playing
-lib/blobStore.js             Vercel Blob (pastes via lib/haste.js, guestbook via lib/guestbook.js)
+lib/blobStore.js             Vercel Blob (pastes via lib/haste.js, files via lib/files.js, images via lib/images.js)
 ```
 
 ## Running locally
@@ -45,7 +45,7 @@ needed:
 
 - Auth is bypassed and the admin panel says so.
 - The profile starts from `data/profile.json`; admin edits save to `.dev-profile.json` (gitignored). Delete it to reset.
-- Pastes and guestbook entries go to `.dev-blob/`.
+- Pastes, files and images go to `.dev-blob/`.
 
 `npm test` runs the unit tests; `npm run build` checks the production build.
 

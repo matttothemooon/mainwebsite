@@ -2,24 +2,7 @@
   "name": "Matt",
   "bio": "community mod & streamer.",
   "about": "Hi, I'm Matthew, the person behind MattToTheMoon. For over {years} years, I've moderated Twitch chats and Discord communities in English for companies and some of the biggest streamers, from daily streams to major events.",
-  "pages": [
-    {
-      "title": "My stream setup",
-      "slug": "overlays-resources",
-      "category": "Stream setup",
-      "description": "The gear and small setup choices behind my streams.",
-      "content": "## My current setup\n\nI keep the current gear list on the [Tools page](/what-i-use). It includes my PC, Wooting keyboard, Stream Decks, Wave:3 microphone, and other desk equipment.\n\n## What this guide covers\n\nI’m building this into a practical reference for my setup: what each piece is for, what I like about it, and the resources I actually use. I’ll add details as I have useful, firsthand notes to share.\n\nFor now, the gear list is the most up-to-date reference.",
-      "published": true
-    },
-    {
-      "title": "Mod resources",
-      "slug": "mod-resources",
-      "category": "Mod resources",
-      "description": "Useful links for stream and community moderation.",
-      "content": "- [Fossabot](https://fossabot.com/)\n- [StreamElements](https://streamelements.com/)\n- [bleed](https://bleed.bot/)\n- [hxdes RegEx Generator](https://hxdes.de/regex)\n- [Moltorino](https://moltorino.com/)",
-      "published": true
-    }
-  ],
+  "pages": [],
   "links": [
     {
       "label": "twitch",
@@ -368,6 +351,12 @@
       "url": "https://carl.gg"
     },
     {
+      "category": "Discord bots",
+      "name": "bleed",
+      "note": "",
+      "url": "https://bleed.bot/"
+    },
+    {
       "category": "Desktop chat",
       "name": "Chatterino",
       "note": "Chat client built for modding.",
@@ -390,12 +379,30 @@
       "name": "Limerino",
       "note": "Mobile Twitch With 7TV Emotes/Paints",
       "url": "https://limerino.com/"
+    },
+    {
+      "category": "Twitch bots",
+      "name": "StreamElements",
+      "note": "Chat bot, overlays and alerts.",
+      "url": "https://streamelements.com/"
+    },
+    {
+      "category": "Mod tools",
+      "name": "hxdes RegEx Generator",
+      "note": "Builds regex for chat filters.",
+      "url": "https://hxdes.de/regex"
+    },
+    {
+      "category": "Mod tools",
+      "name": "Moltorino",
+      "note": "",
+      "url": "https://moltorino.com/"
     }
   ],
   "faq": [
     {
       "q": "Can you mod my channel?",
-      "a": "Maybe! I take on new communities when I have room. See [Work with me](/work) or DM me on Discord."
+      "a": "Maybe! I take on new communities when I have room. DM me on Discord and tell me about yours."
     },
     {
       "q": "Which bots should I use?",

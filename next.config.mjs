@@ -11,6 +11,8 @@ const nextConfig = {
       { source: "/specs", destination: "/what-i-use#setup", permanent: false },
       // Guides now live on the Tools page.
       { source: "/pages", destination: "/what-i-use#guides", permanent: false },
+      // The FAQ moved to the bottom of Work with me.
+      { source: "/faq", destination: "/work#faq", permanent: false },
     ];
   },
 

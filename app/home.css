@@ -341,10 +341,7 @@ a.st.is-live:hover .st__live { border-color: var(--pf-card-hi); }
 .guide__kind { color: var(--pf-muted); font-size: 13px; }
 .guide h3 { font-size: 18px; font-weight: 600; }
 .guide p { margin: 2px 0 0; color: var(--pf-soft); }
-.more-link { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; text-decoration: underline !important; text-decoration-color: rgba(255, 255, 255, .3) !important; text-underline-offset: 3px; }
 .arrow { transition: transform .2s; }
-.more-link { margin-top: 16px; color: var(--pf-soft); }
-.more-link:hover { color: #fff; }
 
 /* contact */
 .dm-card { display: flex; align-items: center; gap: 16px; margin-top: 10px; padding: 20px 22px; }
@@ -358,7 +355,7 @@ a.st.is-live:hover .st__live { border-color: var(--pf-card-hi); }
 
 /* ---------- footer ---------- */
 /* Small links get at least a 24px tap area on phones. */
-.pf-foot__links a, .more-link, .page-head__back { padding-block: 4px; }
+.pf-foot__links a, .page-head__back { padding-block: 4px; }
 .pf-foot {
   display: flex;
   align-items: center;
@@ -489,8 +486,3 @@ a.st.is-live:hover .st__live { border-color: var(--pf-card-hi); }
 .dc__dot { width: 7px; height: 7px; margin-left: 4px; border-radius: 50%; background: #23a55a; }
 .dc__role { position: absolute; top: 8px; right: 10px; color: var(--pf-muted); font-size: 12px; }
 @media (max-width: 560px) { .dc-grid { grid-template-columns: 1fr; } }
-
-
-/* "What I do" as a single line on the home page */
-.do-line { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 12px 0 0; color: var(--pf-soft); font-size: 17px; }
-.do-line__sep { margin-right: 14px; color: var(--pf-muted); font-weight: 400; }
