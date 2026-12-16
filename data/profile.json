@@ -353,7 +353,7 @@
     {
       "category": "Discord bots",
       "name": "bleed",
-      "note": "",
+      "note": "Multipurpose Discord bot.",
       "url": "https://bleed.bot/"
     },
     {
@@ -376,12 +376,6 @@
     },
     {
       "category": "Twitch bots",
-      "name": "Limerino",
-      "note": "Mobile Twitch With 7TV Emotes/Paints",
-      "url": "https://limerino.com/"
-    },
-    {
-      "category": "Twitch bots",
       "name": "StreamElements",
       "note": "Chat bot, overlays and alerts.",
       "url": "https://streamelements.com/"
@@ -397,6 +391,12 @@
       "name": "Moltorino",
       "note": "",
       "url": "https://moltorino.com/"
+    },
+    {
+      "category": "Mobile chat",
+      "name": "Limerino",
+      "note": "Mobile Twitch app with 7TV emotes and paints.",
+      "url": "https://limerino.com/"
     }
   ],
   "faq": [
