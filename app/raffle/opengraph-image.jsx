@@ -1,6 +1,6 @@
 import { ogImage, OG_SIZE } from "@/lib/og";
 
-export const alt = "Twitch chat raffle — mattothemoon";
+export const alt = "Twitch chat raffle · mattothemoon";
 export const size = OG_SIZE;
 export const contentType = "image/png";
 

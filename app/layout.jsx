@@ -20,13 +20,13 @@ export const metadata = {
     template: "%s",
   },
   description:
-    "Community moderation, streaming, tools, and field notes from mattothemoon.",
+    "Matt (mattothemoon): Twitch and Discord mod, streamer. Free mod tools, my setup and how to work with me.",
   openGraph: {
     type: "website",
     siteName: "mattothemoon",
     title: "mattothemoon | Community mod & streamer",
     description:
-      "Community moderation, streaming, tools, and field notes from mattothemoon.",
+      "Matt (mattothemoon): Twitch and Discord mod, streamer. Free mod tools, my setup and how to work with me.",
     url: "https://mattothemoon.xyz",
   },
   twitter: {

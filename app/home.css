@@ -357,6 +357,8 @@ a.st.is-live:hover .st__live { border-color: var(--pf-card-hi); }
 .dm-card__btn:hover { transform: translateY(-1px); }
 
 /* ---------- footer ---------- */
+/* Small links get at least a 24px tap area on phones. */
+.pf-foot__links a, .more-link, .page-head__back { padding-block: 4px; }
 .pf-foot {
   display: flex;
   align-items: center;

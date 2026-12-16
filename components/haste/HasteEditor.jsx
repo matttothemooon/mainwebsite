@@ -73,7 +73,7 @@ export default function HasteEditor({ initial = "", initialLanguage = "auto", la
   return (
     <div className="haste-editor">
       <div className="haste-bar">
-        <span className="haste-bar__title">New paste</span>
+        <h1 className="haste-bar__title">New paste</h1>
         <div className="haste-bar__controls">
           <label>
             <span className="sr-only">Language</span>

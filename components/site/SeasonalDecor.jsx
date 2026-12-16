@@ -5,11 +5,16 @@ import { usePathname } from "next/navigation";
 
 const BAT = "M12 6c.8 1.2 1.3 2.3 1.4 3.4 1.6-1.6 3.6-2.6 6.6-2.4-1.4 1-2.1 2.2-2.2 3.6 1.5-.5 3-.4 4.2.4-2.3.6-4.2 2-5.6 4.2-1.1-.9-2.6-1.2-4.4-.7-1.8-.5-3.3-.2-4.4.7C6.2 13 4.3 11.6 2 11c1.2-.8 2.7-.9 4.2-.4-.1-1.4-.8-2.6-2.2-3.6 3-.2 5 .8 6.6 2.4.1-1.1.6-2.2 1.4-3.4Z";
 
-// Deterministic pseudo-random numbers, so server and browser agree.
+// Deterministic pseudo-random numbers in [0, 1), so server and browser agree.
+// Integer maths only: Math.sin can differ in the last digits between engines.
 const rand = (i, salt) => {
-  const x = Math.sin(i * 12.9898 + salt * 78.233) * 43758.5453;
-  return x - Math.floor(x);
+  let h = Math.imul(i + 1, 0x9e3779b1) ^ Math.imul(salt + 1, 0x85ebca77);
+  h = Math.imul(h ^ (h >>> 15), 0x2c1b3c6d);
+  h ^= h >>> 13;
+  return (h >>> 0) / 4294967296;
 };
+// Rounded, so the server's HTML and the browser's style values match.
+const r2 = (n) => Math.round(n * 100) / 100;
 
 const COUNTS = { holidays: 36, halloween: 7, valentine: 14, anniversary: 60 };
 
@@ -32,13 +37,13 @@ export default function SeasonalDecor({ season, years }) {
   const count = reduced ? 0 : COUNTS[season] || 0;
   const items = Array.from({ length: count }, (_, i) => {
     const style = {
-      left: `${rand(i, 1) * 100}%`,
-      animationDelay: `${-rand(i, 2) * 20}s`,
-      animationDuration: `${(season === "halloween" ? 18 : 9) + rand(i, 3) * 10}s`,
-      "--size": `${season === "holidays" ? 3 + rand(i, 4) * 5 : season === "halloween" ? 20 + rand(i, 4) * 16 : 10 + rand(i, 4) * 12}px`,
-      "--drift": `${(rand(i, 5) - 0.5) * 120}px`,
+      left: `${r2(rand(i, 1) * 100)}%`,
+      animationDelay: `${r2(-rand(i, 2) * 20)}s`,
+      animationDuration: `${r2((season === "halloween" ? 18 : 9) + rand(i, 3) * 10)}s`,
+      "--size": `${r2(season === "holidays" ? 3 + rand(i, 4) * 5 : season === "halloween" ? 20 + rand(i, 4) * 16 : 10 + rand(i, 4) * 12)}px`,
+      "--drift": `${r2((rand(i, 5) - 0.5) * 120)}px`,
       "--hue": `${Math.floor(rand(i, 6) * 360)}`,
-      top: season === "halloween" ? `${10 + rand(i, 7) * 60}%` : undefined,
+      top: season === "halloween" ? `${r2(10 + rand(i, 7) * 60)}%` : undefined,
     };
     if (season === "halloween") {
       return (

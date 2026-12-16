@@ -16,7 +16,7 @@
   border-radius: 16px 16px 0 0;
   background: var(--pf-card);
 }
-.haste-bar__title { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 14px; }
+.haste-bar__title { margin: 0; font-weight: 400; letter-spacing: 0; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 14px; }
 .haste-bar__host { color: var(--pf-muted); }
 .haste-bar__controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .haste-bar .chip { cursor: pointer; padding: 6px 12px; font: inherit; font-size: 13px; color: var(--pf-soft); }
