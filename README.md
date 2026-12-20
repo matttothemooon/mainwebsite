@@ -1,13 +1,13 @@
 # mainwebsite
 
 Personal site for [mattothemoon.xyz](https://mattothemoon.xyz): profile, mod list, guides, free mod tools, gear,
-a "work with me" page with an FAQ, a paste bin, a Twitch chat raffle and an image uploader, all edited from a Discord-locked admin panel.
+a "work with me" page with an FAQ, posts, projects, music from stats.fm and a Twitch chat raffle, all edited from a Discord-locked admin panel.
 
 ## Stack
 
 - Next.js 16 (App Router) + React 19, on Vercel
 - Profile data in `data/profile.json`, read and written through the GitHub Contents API
-- Vercel Blob for pastes, settings files and images
+- Vercel Blob for the settings files on the Tools page
 - Discord OAuth for the admin login, limited to an allowlist of Discord user IDs
 - Lanyard for Discord presence; optional Twitch and Spotify connections
 
@@ -15,13 +15,12 @@ a "work with me" page with an FAQ, a paste bin, a Twitch chat raffle and an imag
 
 ```
 app/page.jsx                 homepage
-app/work, what-i-use, ...    the other pages (Work with me, Tools, guides, haste, raffle,
+app/work, what-i-use, ...    the other pages (Work with me, Tools, posts, setup, raffle,
                              blocked-terms, commands)
 app/admin                    /admin
 app/api/admin/*              admin-only routes (profile, Twitch and Spotify connect, uploads, ...)
 app/api/auth/*               Discord login
 app/mod-kit/route.js         short link to the mod help Discord server
-app/img, app/i, api/img      private image uploader (upload key from the admin panel) and image links
 
 components/                  page pieces; AdminPanel.jsx is the whole editor
 lib/storage.js               profile storage and validation
@@ -29,7 +28,7 @@ lib/auth.js                  session cookie, allowlist, OAuth state
 lib/seal.js                  encrypts saved OAuth refresh tokens
 lib/twitch.js, twitchAuth.js Twitch app token, live status, follower counts, mod sync
 lib/spotify.js               Spotify now playing
-lib/blobStore.js             Vercel Blob (pastes via lib/haste.js, files via lib/files.js, images via lib/images.js)
+lib/blobStore.js             Vercel Blob (settings files via lib/files.js)
 ```
 
 ## Running locally
@@ -44,7 +43,7 @@ needed:
 
 - Auth is bypassed and the admin panel says so.
 - The profile starts from `data/profile.json`; admin edits save to `.dev-profile.json` (gitignored). Delete it to reset.
-- Pastes, files and images go to `.dev-blob/`.
+- Uploaded settings files go to `.dev-blob/`.
 
 `npm test` runs the unit tests; `npm run build` checks the production build.
 

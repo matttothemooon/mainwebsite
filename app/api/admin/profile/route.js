@@ -4,7 +4,6 @@ import { getProfile, saveProfile, validateProfile } from "@/lib/storage";
 import { isConfigured } from "@/lib/twitch";
 import { getConnection, getFollowerCounts, callbackUrl } from "@/lib/twitchAuth";
 import * as spotify from "@/lib/spotify";
-import { uploadKey } from "@/lib/images";
 
 const NO_STORE = { "Cache-Control": "no-store" };
 
@@ -37,8 +36,6 @@ export async function GET(request) {
           connection: spotifyConnection ? { name: spotifyConnection.name, connectedAt: spotifyConnection.connectedAt } : null,
           callbackUrl: spotify.callbackUrl(request),
         },
-        // For the private image upload link and the ShareX config.
-        imageUploadKey: uploadKey(),
         devAuthBypass: isDevAuthBypass(request),
       },
       { headers: NO_STORE }

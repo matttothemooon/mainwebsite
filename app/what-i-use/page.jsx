@@ -49,10 +49,6 @@ export default async function WhatIUsePage() {
               <p>Ask modding questions in my Discord server.</p>
             </a>
           )}
-          <a className="card guide" href="/haste">
-            <h3>Haste</h3>
-            <p>Paste logs, configs or code and share a short link that expires on its own.</p>
-          </a>
         </div>
       </section>
 

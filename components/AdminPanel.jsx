@@ -52,7 +52,6 @@ export default function AdminPanel() {
   const [followerCounts, setFollowerCounts] = useState(null);
   const [twitchCallbackUrl, setTwitchCallbackUrl] = useState("");
   const [spotifyInfo, setSpotifyInfo] = useState(null); // { enabled, connection, callbackUrl }
-  const [imageKey, setImageKey] = useState("");
   const [photoCheck, setPhotoCheck] = useState(null); // { running, summary, problems }
   const [devBypass, setDevBypass] = useState(false);
   const [status, setStatus] = useState({ text: "", kind: "" });
@@ -80,7 +79,6 @@ export default function AdminPanel() {
         setFollowerCounts(data.followerCounts || null);
         setTwitchCallbackUrl(data.twitchCallbackUrl || "");
         setSpotifyInfo(data.spotify || null);
-        setImageKey(data.imageUploadKey || "");
 
         // Result of coming back from Discord's or Twitch's sign-in page.
         const query = new URLSearchParams(window.location.search);
@@ -141,7 +139,7 @@ export default function AdminPanel() {
 
   useEffect(() => {
     if (state !== "ready") return;
-    const sections = ["profile", "links", "mods-active", "mods-past", "work", "pages", "projects", "gear", "downloads", "apps", "faq", "images", "haste"]
+    const sections = ["profile", "links", "mods-active", "mods-past", "work", "pages", "projects", "gear", "downloads", "apps", "faq"]
       .map((id) => document.getElementById(id))
       .filter(Boolean);
     const observer = new IntersectionObserver(
@@ -415,17 +413,6 @@ export default function AdminPanel() {
             </AdminNavLink>
             <AdminNavLink href="#faq" icon="faq" active={activeSection === "faq"} onClick={() => setActiveSection("faq")}>
               FAQ
-            </AdminNavLink>
-            <AdminNavLink href="#images" icon="image" active={activeSection === "images"} onClick={() => setActiveSection("images")}>
-              Images
-            </AdminNavLink>
-            <AdminNavLink
-              href="#haste"
-              icon="haste"
-              active={activeSection === "haste"}
-              onClick={() => setActiveSection("haste")}
-            >
-              Pastes
             </AdminNavLink>
           </nav>
           <div className="admin-sidebar__account">
@@ -792,9 +779,7 @@ export default function AdminPanel() {
       <DownloadsSection profile={profile} edit={edit} onStatus={setStatus} />
       <AppsSection profile={profile} edit={edit} />
       <FaqSection profile={profile} edit={edit} />
-      <ImagesSection uploadKey={imageKey} onStatus={setStatus} />
 
-      <PastesSection onStatus={setStatus} />
 
       <section className="section" id="pages">
         <h2 className="section__title">posts</h2>
@@ -1247,57 +1232,6 @@ function FaqSection({ profile, edit }) {
   );
 }
 
-/* ---------- images ---------- */
-
-function ImagesSection({ uploadKey, onStatus }) {
-  if (!uploadKey) return null;
-  // The panel only renders in the browser, after the profile has loaded.
-  const origin = typeof window === "undefined" ? "" : window.location.origin;
-  const link = `${origin}/img#k=${uploadKey}`;
-  const copy = (text) => navigator.clipboard?.writeText(text).then(() => onStatus({ text: "copied", kind: "ok" }));
-  const sharex = () => {
-    const config = {
-      Version: "15.0.0",
-      Name: "mattothemoon",
-      DestinationType: "ImageUploader",
-      RequestMethod: "POST",
-      RequestURL: `${origin}/api/img`,
-      Headers: { "x-upload-key": uploadKey },
-      Body: "MultipartFormData",
-      FileFormName: "file",
-      URL: "{json:url}",
-      DeletionURL: "{json:deleteUrl}",
-      ErrorMessage: "{json:error}",
-    };
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([JSON.stringify(config, null, 2)], { type: "application/json" }));
-    a.download = "mattothemoon.sxcu";
-    a.click();
-    URL.revokeObjectURL(a.href);
-  };
-  return (
-    <section className="section" id="images">
-      <h2 className="section__title">images</h2>
-      <p className="hint" style={{ marginBottom: "var(--gap-sm)" }}>
-        Your image uploader at /img. Open this private link once on each device (bookmark it); after that /img works
-        there without signing in. Anyone with the key can upload, so don&apos;t share it.
-      </p>
-      <div className="twitch-connect">
-        <span className="twitch-connect__url">
-          <code>{link}</code>{" "}
-          <button className="btn btn--icon" type="button" onClick={() => copy(link)}>copy</button>
-        </span>
-        <a className="btn btn--primary" href={link} target="_blank" rel="noopener noreferrer">open uploader</a>
-        <button className="btn" type="button" onClick={sharex}>download ShareX config</button>
-      </div>
-      <p className="hint">
-        ShareX: double-click the downloaded file to add it, then pick &ldquo;mattothemoon&rdquo; as your custom image
-        uploader. Screenshots then upload here and the link is copied. The key changes only if SESSION_SECRET does.
-      </p>
-    </section>
-  );
-}
-
 /* ---------- spotify ---------- */
 
 function SpotifyConnect({ info, setInfo, setStatus, dirty }) {
@@ -1359,95 +1293,6 @@ function SpotifyConnect({ info, setInfo, setStatus, dirty }) {
   );
 }
 
-/* ---------- pastes (/haste) ---------- */
-
-function PastesSection({ onStatus }) {
-  const [data, setData] = useState(null); // { configured, pastes } | { error }
-  const [busy, setBusy] = useState(false);
-
-  const load = useCallback(async () => {
-    try {
-      const res = await fetch("/api/admin/haste");
-      const json = await res.json();
-      setData(res.ok ? json : { error: json.error || "could not load pastes" });
-    } catch (err) {
-      setData({ error: err.message });
-    }
-  }, []);
-  useEffect(() => {
-    load();
-  }, [load]);
-
-  async function remove(ids, label) {
-    if (!window.confirm(`Delete ${label}? This can't be undone.`)) return;
-    setBusy(true);
-    const query = ids.map((id) => `id=${encodeURIComponent(id)}`).join("&");
-    const res = await fetch(`/api/admin/haste?${query}`, { method: "DELETE" });
-    setBusy(false);
-    onStatus(res.ok ? { text: `deleted ${label}`, kind: "ok" } : { text: "delete failed", kind: "err" });
-    load();
-  }
-
-  const when = (iso) => new Date(iso).toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
-  const kb = (n) => (n < 1024 ? `${n} B` : `${(n / 1024).toFixed(1)} KB`);
-  const pastes = data?.pastes || [];
-  // How many pastes each visitor fingerprint made, to spot floods.
-  const bySource = pastes.reduce((m, p) => m.set(p.ipHash, (m.get(p.ipHash) || 0) + 1), new Map());
-
-  return (
-    <section className="section" id="haste">
-      <h2 className="section__title">pastes</h2>
-      <p className="hint" style={{ marginBottom: "var(--gap-sm)" }}>
-        Anyone can create pastes at <a href="/haste" target="_blank" rel="noreferrer">/haste</a>. They expire on their own;
-        delete anything that shouldn&apos;t be there.
-      </p>
-      {!data && <p className="hint">loading…</p>}
-      {data?.error && <p className="hint">Could not load pastes: {data.error}</p>}
-      {data && data.configured === false && (
-        <p className="hint">
-          Pastes are off until a Vercel Blob store is connected: in Vercel, open this project → Storage → Create → Blob,
-          connect it to the project, then redeploy.
-        </p>
-      )}
-      {data?.configured && !pastes.length && <p className="hint">No pastes right now.</p>}
-      {pastes.length > 0 && (
-        <ul className="paste-admin">
-          {pastes.map((p) => (
-            <li key={p.id}>
-              <a className="paste-admin__id" href={`/haste/${p.id}`} target="_blank" rel="noreferrer">{p.id}</a>
-              <span className="paste-admin__preview">{p.preview || "(blank first line)"}</span>
-              <span className="paste-admin__meta">
-                {kb(p.size)} · {p.lines} lines · {when(p.createdAt)} · expires {when(p.expiresAt)}
-                {bySource.get(p.ipHash) > 1 && (
-                  <>
-                    {" · "}
-                    <button
-                      className="paste-admin__source"
-                      type="button"
-                      disabled={busy}
-                      title="Delete every paste from this visitor"
-                      onClick={() =>
-                        remove(
-                          pastes.filter((x) => x.ipHash === p.ipHash).map((x) => x.id),
-                          `all ${bySource.get(p.ipHash)} pastes from this visitor`
-                        )
-                      }
-                    >
-                      {bySource.get(p.ipHash)} from same visitor
-                    </button>
-                  </>
-                )}
-              </span>
-              <button className="btn btn--icon btn--danger" type="button" title="delete" disabled={busy} onClick={() => remove([p.id], `paste ${p.id}`)}>
-                ×
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-    </section>
-  );
-}
 
 function Shell({ children }) {
   return (
@@ -1475,12 +1320,10 @@ function AdminIcon({ name }) {
     socials: <><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.7 10.7 6.6-4.4m-6.6 7 6.6 4.4" /></>,
     mods: <><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="10" cy="7" r="4" /><path d="M20 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8" /></>,
     guides: <><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" /></>,
-    image: <><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="9" cy="10" r="2" /><path d="m21 16-5-5-9 9" /></>,
     download: <><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></>,
     apps: <><rect x="4" y="4" width="7" height="7" rx="1.5" /><rect x="13" y="4" width="7" height="7" rx="1.5" /><rect x="4" y="13" width="7" height="7" rx="1.5" /><rect x="13" y="13" width="7" height="7" rx="1.5" /></>,
     faq: <><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01" /></>,
     gear: <><circle cx="12" cy="12" r="3" /><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.4-2.4L7.3 15a8 8 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a8 8 0 0 1-.1 2Z" /></>,
-    haste: <><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2" /><rect x="8" y="2" width="8" height="4" rx="1" /><path d="M8 12h8M8 16h5" /></>,
     discord: <><path d="M8 4.5c-1.6.3-3 .8-4.2 1.5C2 9 1.6 12 2 15c1.3 1 2.8 1.7 4.4 2.2l1-1.7M16 4.5c1.6.3 3 .8 4.2 1.5C22 9 22.4 12 22 15c-1.3 1-2.8 1.7-4.4 2.2l-1-1.7" /><path d="M7 16c3.3 1.3 6.7 1.3 10 0" /><circle cx="9" cy="11.5" r="1.3" /><circle cx="15" cy="11.5" r="1.3" /></>,
     work: <><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18" /></>,
     signout: <><path d="M10 17l5-5-5-5M15 12H3" /><path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7" /></>,

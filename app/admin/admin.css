@@ -808,24 +808,6 @@ body:has(.admin-wrap) {
 .twitch-connect__url { flex-basis: 100%; font-size: 0.8rem; }
 .twitch-connect__url code { padding: 2px 6px; border-radius: 4px; background: #000; color: var(--text); word-break: break-all; }
 
-/* Pastes list */
-.paste-admin { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
-.paste-admin li {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  grid-template-areas: "id preview del" "id meta del";
-  align-items: center;
-  gap: 2px 12px;
-  padding: 8px 10px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-}
-.paste-admin__id { grid-area: id; font-family: ui-monospace, monospace; color: var(--text); }
-.paste-admin__preview { grid-area: preview; overflow: hidden; color: var(--text); font-family: ui-monospace, monospace; font-size: 0.8rem; text-overflow: ellipsis; white-space: nowrap; }
-.paste-admin__meta { grid-area: meta; color: var(--text-dim); font-size: 0.75rem; }
-.paste-admin li > .btn { grid-area: del; }
-.paste-admin__source { padding: 0; border: 0; background: none; color: #f0b232; font: inherit; text-decoration: underline; cursor: pointer; }
-
 /* Twitch mod list sync */
 .mod-sync { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin: -8px 0 var(--gap-md, 20px); padding: 12px 16px; border: 1px solid var(--border); border-radius: 10px; background: var(--panel); color: var(--text-dim); font-size: 0.85rem; }
 .mod-sync b { color: var(--text); }
