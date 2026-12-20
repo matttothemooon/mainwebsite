@@ -9,8 +9,9 @@ const nextConfig = {
   async redirects() {
     return [
       { source: "/specs", destination: "/what-i-use#setup", permanent: false },
-      // Guides now live on the Tools page.
-      { source: "/pages", destination: "/what-i-use#guides", permanent: false },
+      // Pages became posts.
+      { source: "/pages", destination: "/posts", permanent: true },
+      { source: "/pages/:slug", destination: "/posts/:slug", permanent: true },
       // The FAQ moved to the bottom of Work with me.
       { source: "/faq", destination: "/work#faq", permanent: false },
     ];

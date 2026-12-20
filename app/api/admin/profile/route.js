@@ -70,7 +70,8 @@ export async function PUT(request) {
     revalidatePath("/");
     revalidatePath("/work");
     revalidatePath("/what-i-use");
-    revalidatePath("/pages/[slug]", "page");
+    revalidatePath("/posts");
+    revalidatePath("/posts/[slug]", "page");
     return Response.json({ profile }, { headers: NO_STORE });
   } catch (err) {
     console.error("Admin profile write failed:", err);

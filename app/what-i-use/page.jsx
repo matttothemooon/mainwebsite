@@ -7,17 +7,16 @@ import Recommendations from "@/components/Recommendations";
 
 export const metadata = {
   title: "Tools · mattothemoon",
-  description: "The tools, guides and gear I use for streaming, moderation, and work.",
+  description: "Mod tools, my Chatterino and FFZ settings, and the apps and gear I use.",
   openGraph: {
     title: "Tools · mattothemoon",
-    description: "The tools, guides and gear I use for streaming, moderation, and work.",
+    description: "Mod tools, my Chatterino and FFZ settings, and the apps and gear I use.",
     url: "/what-i-use",
   },
 };
 
 export default async function WhatIUsePage() {
   const profile = await getProfile({ fresh: true });
-  const guides = profile.pages?.filter((page) => page.published) ?? [];
   const discordServer = profile.modServer;
   const downloads = (profile.downloads || []).filter((d) => d.file);
   const recommendations = profile.recommendations || [];
@@ -26,7 +25,7 @@ export default async function WhatIUsePage() {
   return (
     <SiteShell current="tools">
       <PageHeader title="What I use">
-        <p className="page-head__lede">The tools, settings, apps and gear I use and recommend.</p>
+        <p className="page-head__lede">Mod tools, my settings, and the apps and gear I use.</p>
       </PageHeader>
 
       <section className="sec sec--tight" aria-labelledby="free-tools-heading">
@@ -72,20 +71,6 @@ export default async function WhatIUsePage() {
         </section>
       )}
 
-      {guides.length > 0 && (
-        <section className="sec sec--tight" id="guides" aria-labelledby="guides-heading">
-          <h2 id="guides-heading" className="sec-title sec-title--sm">Guides</h2>
-          <div className="guides">
-            {guides.map((page, i) => (
-              <a className="card guide" href={`/pages/${page.slug}`} key={page.slug}>
-                <span className="guide__kind">{page.category || "Guide"}</span>
-                <h3>{page.title}</h3>
-                {page.description && <p>{page.description}</p>}
-              </a>
-            ))}
-          </div>
-        </section>
-      )}
 
 
       {gearCount > 0 && (

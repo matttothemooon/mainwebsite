@@ -5,6 +5,9 @@ import "../faq.css";
 import TopNav from "@/components/site/TopNav";
 import SiteFooter from "@/components/site/SiteFooter";
 import { getProfile } from "@/lib/storage";
+import { getLiveStatus, profileLogins } from "@/lib/twitch";
+import LiveProvider from "@/components/home/LiveProvider";
+import StreamerGrid from "@/components/home/StreamerGrid";
 import { profileStats } from "@/lib/profileStats";
 import { withLiveFollowers } from "@/lib/twitchAuth";
 import { shownServers } from "@/lib/discordConnect";
@@ -30,9 +33,16 @@ export default async function WorkPage() {
   const profile = await withLiveFollowers(await getProfile({ fresh: true }));
   const work = profile.work || { services: [] };
   const servers = await shownServers(profile);
+  const active = profile.experience?.active || [];
+  const communities = [
+    ...active.map((e) => ({ ...e, past: false })),
+    ...(profile.experience?.past || []).map((e) => ({ ...e, past: true })),
+  ];
+  const channels = await getLiveStatus(profileLogins(profile));
 
   return (
     <div className="pf">
+      <LiveProvider initialChannels={channels}>
       <TopNav current="work" />
 
       <main className="pf-col work">
@@ -57,6 +67,17 @@ export default async function WorkPage() {
             <ServiceCards services={work.services} />
           </section>
         )}
+
+        {communities.length > 0 && (
+
+          <section id="streamers" className="sec" aria-labelledby="st-title">
+
+            <StreamerGrid communities={communities} activeCount={active.length} />
+
+          </section>
+
+        )}
+
 
         {servers.length > 0 && (
           <section className="sec" aria-labelledby="dc-title">
@@ -89,6 +110,7 @@ export default async function WorkPage() {
       </main>
 
       <SiteFooter />
+      </LiveProvider>
     </div>
   );
 }
