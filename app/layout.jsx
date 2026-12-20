@@ -10,7 +10,7 @@ import { Space_Grotesk } from "next/font/google";
 const banner = Space_Grotesk({ subsets: ["latin"], weight: ["700"], style: ["normal"], variable: "--font-banner", display: "swap" });
 
 export const viewport = {
-  themeColor: "#58615b",
+  themeColor: "#0e1320",
 };
 
 export const metadata = {

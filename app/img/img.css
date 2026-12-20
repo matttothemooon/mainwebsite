@@ -22,14 +22,14 @@
 
 .img__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin: 20px 0 0; padding: 0; list-style: none; }
 .img__grid li { display: flex; flex-direction: column; overflow: hidden; }
-.img__thumb { display: grid; place-items: center; aspect-ratio: 16 / 10; background: var(--sage-800) repeating-conic-gradient(var(--sage-800) 0 25%, var(--sage-800) 0 50%) 0 0 / 16px 16px; }
+.img__thumb { display: grid; place-items: center; aspect-ratio: 16 / 10; background: var(--tone-800) repeating-conic-gradient(var(--tone-800) 0 25%, var(--tone-800) 0 50%) 0 0 / 16px 16px; }
 .img__thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
 .img__meta { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px 0; }
 .img__meta code { overflow: hidden; color: var(--pf-text); font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
 .img__meta span { color: var(--pf-muted); font-size: 12px; }
 .img__actions { display: flex; gap: 6px; padding: 10px 12px 12px; }
 .img__actions .chip { padding: 6px 10px; color: var(--pf-soft); font-size: 13px; }
-.img__actions .chip:hover { border-color: rgba(255, 255, 255, .3); color: var(--cream); }
+.img__actions .chip:hover { border-color: rgba(255, 255, 255, .3); color: var(--ink); }
 .img__actions .img__del:hover { border-color: rgba(236, 149, 131, .6); color: #f8dcd5; }
 .img__foot { margin: 24px 0 0; }
 .img__link { padding: 0; border: 0; background: none; color: var(--pf-muted); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
@@ -38,6 +38,6 @@
 .img__locked h2 { margin: 0 0 6px; font-size: 20px; }
 .img__locked p { margin: 0; color: var(--pf-soft); }
 .img__keyrow { display: flex; gap: 8px; margin-top: 16px; }
-.img__keyrow input { flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid var(--pf-line-hi); border-radius: 10px; background: var(--sage-800); color: var(--pf-text); font: inherit; font-size: 16px; }
+.img__keyrow input { flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid var(--pf-line-hi); border-radius: 10px; background: var(--tone-800); color: var(--pf-text); font: inherit; font-size: 16px; }
 .img__keyrow .btn-primary { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
 .img__keyrow .btn-primary:disabled { opacity: .5; cursor: not-allowed; }

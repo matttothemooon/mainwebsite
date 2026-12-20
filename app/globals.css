@@ -1,15 +1,15 @@
 :root {
-  /* Site palette, built around #58615B. */
-  --sage: #58615b;
-  --sage-700: #4e5751;
-  --sage-800: #47504a;
-  --sage-900: #3f4641;
-  --sage-950: #2b302c;
-  --sage-300: #8f9890;
-  --sage-200: #d8ded7;
-  --sage-100: #e2e6e0;
-  --cream: #f3f1ea;
-  --sand: #e8dcc4;
+  /* Site palette: midnight navy. */
+  --tone: #0e1320;
+  --tone-700: #151b2b;
+  --tone-800: #1b2236;
+  --tone-900: #0a0e18;
+  --tone-950: #0d1220;
+  --tone-300: #6b7690;
+  --tone-200: #9ba6bf;
+  --tone-100: #d2d9e8;
+  --ink: #edf1f8;
+  --accent-soft: #9db8ff;
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-display: var(--font-sans);
   --font-code: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
