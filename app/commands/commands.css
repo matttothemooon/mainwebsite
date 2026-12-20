@@ -18,19 +18,19 @@
 .cmd__group ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .cmd__row { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 14px 16px; }
 .cmd__main { min-width: 0; }
-.cmd__main code { display: inline-block; padding: 3px 8px; border-radius: 6px; background: #0d0d10; color: #e4e4e7; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; overflow-wrap: anywhere; }
+.cmd__main code { display: inline-block; padding: 3px 8px; border-radius: 6px; background: var(--sage-800); color: var(--cream); font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; overflow-wrap: anywhere; }
 .cmd__main p { margin: 6px 0 0; color: var(--pf-soft); font-size: 14px; }
 .cmd__meta { display: flex; flex: none; align-items: center; gap: 8px; }
 .cmd__badge { padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
-.cmd__badge--twitch { background: rgba(145, 70, 255, .18); color: #c4a7ff; }
-.cmd__badge--fossabot { background: rgba(56, 189, 248, .15); color: #7cc4ff; }
-.cmd__badge--nightbot { background: rgba(148, 163, 184, .15); color: #cbd5e1; }
+.cmd__badge--twitch { background: rgba(232, 220, 196, .18); color: var(--sand); }
+.cmd__badge--fossabot { background: rgba(226, 230, 224, .15); color: var(--sage-100); }
+.cmd__badge--nightbot { background: rgba(226, 230, 224, .15); color: var(--sage-100); }
 .cmd__who { color: var(--pf-muted); font-size: 12px; white-space: nowrap; }
 .cmd__copy { padding: 5px 10px; border: 1px solid var(--pf-line-hi); border-radius: 8px; background: none; color: var(--pf-soft); font: inherit; font-size: 12px; cursor: pointer; }
-.cmd__copy:hover { color: #fff; border-color: rgba(255, 255, 255, .3); }
+.cmd__copy:hover { color: var(--cream); border-color: rgba(255, 255, 255, .3); }
 .cmd__sources { font-size: 13px; }
 .cmd__sources a { color: var(--pf-soft); text-decoration: underline; text-underline-offset: 3px; }
-.page-head__lede code { padding: 1px 6px; border-radius: 5px; background: #1b1b1f; font-size: .9em; }
+.page-head__lede code { padding: 1px 6px; border-radius: 5px; background: var(--sage-800); font-size: .9em; }
 @media (max-width: 560px) {
   .cmd__row { flex-direction: column; align-items: stretch; }
   .cmd__meta { justify-content: flex-start; }

@@ -47,13 +47,13 @@ export async function ogImage({ eyebrow = "", title = "mattothemoon", subtitle =
         flexDirection: "column",
         justifyContent: "center",
         padding: "0 90px",
-        background: "#0a0a0a",
-        color: "#ededf0",
+        background: "#58615b",
+        color: "#f3f1ea",
         fontFamily: "Inter, sans-serif",
       }}
     >
       {eyebrow && (
-        <div style={{ display: "flex", color: "#8a8a8a", fontSize: 28, marginBottom: 16 }}>{clip(eyebrow, 40)}</div>
+        <div style={{ display: "flex", color: "#d2d8d1", fontSize: 28, marginBottom: 16 }}>{clip(eyebrow, 40)}</div>
       )}
       <div
         style={{
@@ -63,13 +63,13 @@ export async function ogImage({ eyebrow = "", title = "mattothemoon", subtitle =
           fontWeight: 700,
           letterSpacing: -1,
           lineHeight: 1.1,
-          color: "#f2f2f2",
+          color: "#f3f1ea",
         }}
       >
         {t}
       </div>
       {subtitle && (
-        <div style={{ display: "flex", marginTop: 22, maxWidth: 980, color: "#a1a1aa", fontSize: 32, lineHeight: 1.35 }}>
+        <div style={{ display: "flex", marginTop: 22, maxWidth: 980, color: "#e2e6e0", fontSize: 32, lineHeight: 1.35 }}>
           {clip(subtitle, 110)}
         </div>
       )}
@@ -80,27 +80,27 @@ export async function ogImage({ eyebrow = "", title = "mattothemoon", subtitle =
             flexDirection: "column",
             marginTop: 26,
             padding: "22px 26px",
-            border: "1px solid rgba(255,255,255,0.12)",
+            border: "1px solid rgba(243,241,234,0.18)",
             borderRadius: 18,
-            background: "#0d0d10",
+            background: "#47504a",
             fontFamily: "monospace",
             fontSize: 24,
             lineHeight: 1.5,
-            color: "#d4d4d8",
+            color: "#e2e6e0",
           }}
         >
           {code.map((line, i) => (
             <div key={i} style={{ display: "flex" }}>
-              <span style={{ width: 44, color: "#4a4a52" }}>{i + 1}</span>
+              <span style={{ width: 44, color: "#8f9890" }}>{i + 1}</span>
               <span style={{ whiteSpace: "pre" }}>{clip(line, 62) || " "}</span>
             </div>
           ))}
         </div>
       )}
 
-      <div style={{ position: "absolute", left: 90, right: 90, bottom: 44, display: "flex", justifyContent: "space-between", borderTop: "1px solid rgba(255,255,255,0.1)", paddingTop: 22 }}>
-        <span style={{ color: "#f2f2f2", fontSize: 28, fontWeight: 700 }}>mattothemoon</span>
-        <span style={{ color: "#8a8a8a", fontSize: 24 }}>mattothemoon.xyz</span>
+      <div style={{ position: "absolute", left: 90, right: 90, bottom: 44, display: "flex", justifyContent: "space-between", borderTop: "1px solid rgba(243,241,234,0.2)", paddingTop: 22 }}>
+        <span style={{ color: "#f3f1ea", fontSize: 28, fontWeight: 700 }}>mattothemoon</span>
+        <span style={{ color: "#d2d8d1", fontSize: 24 }}>mattothemoon.xyz</span>
       </div>
     </div>,
     { ...OG_SIZE, fonts: await loadFonts() }

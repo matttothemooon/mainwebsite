@@ -1,5 +1,5 @@
 /* Gear on the Tools page: a compact list, photo on hover. */
-.gear-shelf { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 40px; margin-top: 18px; }
+.gear-shelf { display: grid; grid-template-columns: 1fr; gap: 28px; margin-top: 18px; }
 .gear-shelf__category h2 {
   margin: 0 0 6px;
   color: var(--pf-text);
@@ -51,7 +51,7 @@ a.gear-row__name:hover > svg { transform: translate(2px, -2px); }
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 14px;
-  background: #141417;
+  background: var(--sage-800);
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
   opacity: 0;
   visibility: hidden;
@@ -73,7 +73,7 @@ a.gear-row__name:hover > svg { transform: translate(2px, -2px); }
   display: grid;
   place-items: center;
   overflow: hidden;
-  background: #f4f4f5;
+  background: var(--cream);
 }
 .gear-pop__media { aspect-ratio: 4 / 3; }
 .gear-pop__caption { padding: 9px 12px 10px; color: var(--text-soft); font-size: 0.8rem; font-weight: 500; line-height: 1.35; }
@@ -96,7 +96,7 @@ a.gear-row__name:hover > svg { transform: translate(2px, -2px); }
 }
 .gear-pop__media img.is-wide,
 .gear-row__thumb img.is-wide { padding: 0; }
-.gear-card__placeholder { display: grid; place-items: center; width: 100%; height: 100%; background: #1b1b1f; color: #4a4a52; }
+.gear-card__placeholder { display: grid; place-items: center; width: 100%; height: 100%; background: var(--sage-800); color: var(--sage-300); }
 .gear-card__placeholder svg { width: 30%; height: 30%; }
 .gear-row__thumb:has(.gear-card__placeholder) { display: none !important; }
 
@@ -128,13 +128,13 @@ a.gear-row__name:hover > svg { transform: translate(2px, -2px); }
 .dl__head h3 { font-size: 20px; font-weight: 700; letter-spacing: -.02em; }
 .dl__head p { margin: 4px 0 0; color: var(--pf-soft); }
 .dl__btn { flex: none; gap: 8px; }
-.dl__size { color: #55555c; font-size: 12px; font-weight: 500; }
+.dl__size { color: var(--sage-700); font-size: 12px; font-weight: 500; }
 .dl__how { margin-top: 14px; border-top: 1px solid var(--pf-line); padding-top: 12px; }
 .dl__how summary { display: inline-flex; align-items: center; gap: 6px; color: var(--pf-soft); font-size: 14px; font-weight: 600; cursor: pointer; list-style: none; }
 .dl__how summary::-webkit-details-marker { display: none; }
 .dl__how summary::after { content: "+"; color: var(--pf-muted); font-family: var(--pf-mono); font-weight: 400; }
 .dl__how[open] summary::after { content: "−"; }
-.dl__how summary:hover { color: #fff; }
+.dl__how summary:hover { color: var(--cream); }
 .dl__steps { margin: 12px 0 0; padding-left: 22px; color: var(--pf-soft); line-height: 1.7; }
 .dl__steps ul { margin: 2px 0 4px; padding-left: 18px; color: var(--pf-muted); font-family: var(--pf-mono); font-size: 13px; overflow-wrap: anywhere; }
 @media (max-width: 560px) {

@@ -413,5 +413,6 @@
       "a": "Download them from the [Tools page](/what-i-use#settings). The steps are under each file."
     }
   ],
-  "modServer": "https://discord.gg/RMXvuqwcXj"
+  "modServer": "https://discord.gg/RMXvuqwcXj",
+  "timezone": "America/New_York"
 }
