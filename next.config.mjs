@@ -12,8 +12,8 @@ const nextConfig = {
       // Pages became posts.
       { source: "/pages", destination: "/posts", permanent: true },
       { source: "/pages/:slug", destination: "/posts/:slug", permanent: true },
-      // The FAQ moved to the bottom of Work with me.
-      { source: "/faq", destination: "/work#faq", permanent: false },
+      // The FAQ was removed; old links land on Work with me.
+      { source: "/faq", destination: "/work", permanent: false },
     ];
   },
 

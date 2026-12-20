@@ -112,8 +112,9 @@ body:has(.pf) {
 .now:has(.np) { margin-top: 24px; }
 
 .outro { margin: 72px 0 0; padding-top: 24px; border-top: 1px solid var(--pf-line); color: var(--pf-muted); font-size: 15px; line-height: 1.75; }
-.outro a { color: var(--pf-text); text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .25); text-underline-offset: 3px; }
-.outro a:hover { text-decoration-color: currentColor; }
+.contact-line { margin: 10px 0 0; color: var(--pf-soft); font-size: 16px; line-height: 1.75; }
+.outro a, .contact-line a { color: var(--pf-text); text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .25); text-underline-offset: 3px; }
+.outro a:hover, .contact-line a:hover { text-decoration-color: currentColor; }
 .sec-link { font-size: 14px; }
 
 /* ---------- simple rows: posts, projects, music ---------- */
@@ -283,14 +284,6 @@ a.st.is-live:hover .st__live { border-color: var(--pf-card-hi); }
 .arrow { transition: transform .2s; }
 
 /* contact */
-.dm-card { display: flex; align-items: center; gap: 16px; margin-top: 10px; padding: 20px 22px; }
-.dm-card__icon { display: grid; flex: none; place-items: center; width: 48px; height: 48px; border-radius: 10px; background: var(--accent-soft); color: var(--tone-950); }
-.dm-card__icon svg { width: 26px; height: 26px; }
-.dm-card__text { flex: 1; min-width: 0; }
-.dm-card h3 { font-size: 18px; font-weight: 700; letter-spacing: -.02em; }
-.dm-card p { margin: 4px 0 0; color: var(--pf-soft); font-size: 14px; }
-.dm-card__btn { flex: none; padding: 10px 16px; border-radius: 8px; background: var(--ink); color: var(--tone-950) !important; font-size: 14px; font-weight: 700; transition: transform .2s; }
-.dm-card__btn:hover { transform: translateY(-1px); }
 
 /* ---------- footer ---------- */
 /* Small links get at least a 24px tap area on phones. */
@@ -326,8 +319,6 @@ a.st.is-live:hover .st__live { border-color: var(--pf-card-hi); }
   .topnav__links a { font-size: 13px; }
   .sec { padding-top: 72px; }
   .guides { grid-template-columns: 1fr; }
-  .dm-card { flex-wrap: wrap; }
-  .dm-card__btn { flex-basis: 100%; text-align: center; }
   .service { padding: 18px; gap: 14px; }
 }
 @media (max-width: 420px) {

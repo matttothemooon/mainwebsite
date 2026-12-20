@@ -1,7 +1,7 @@
 # mainwebsite
 
 Personal site for [mattothemoon.xyz](https://mattothemoon.xyz): profile, mod list, guides, free mod tools, gear,
-a "work with me" page with an FAQ, posts, projects, music from stats.fm and a Twitch chat raffle, all edited from a Discord-locked admin panel.
+a "work with me" page, posts, projects, music from stats.fm and a Twitch chat raffle, all edited from a Discord-locked admin panel.
 
 ## Stack
 

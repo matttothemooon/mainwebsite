@@ -60,6 +60,27 @@ export default function AdminPanel() {
   const [me, setMe] = useState(null);
   const [activeSection, setActiveSection] = useState("profile");
 
+  /* ---------- collapsible entries ---------- */
+
+  // Clicking an entry's title row opens or closes it (not its buttons).
+  useEffect(() => {
+    const onClick = (e) => {
+      const head = e.target.closest?.(".entry__head");
+      if (!head || e.target.closest("button, a, input, select, textarea, label")) return;
+      head.parentElement.classList.toggle("is-open");
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
+
+  // New, still-empty entries open by themselves so they can be filled in.
+  useEffect(() => {
+    document.querySelectorAll(".entry:not([data-seen])").forEach((el) => {
+      el.dataset.seen = "1";
+      if (/^\(new|^\(\)|^\(/.test(el.querySelector(".entry__title")?.textContent.trim() || "")) el.classList.add("is-open");
+    });
+  });
+
   /* ---------- load ---------- */
 
   useEffect(() => {
@@ -139,7 +160,7 @@ export default function AdminPanel() {
 
   useEffect(() => {
     if (state !== "ready") return;
-    const sections = ["profile", "links", "mods-active", "mods-past", "work", "pages", "projects", "gear", "downloads", "apps", "faq"]
+    const sections = ["profile", "links", "mods-active", "mods-past", "work", "pages", "projects", "gear", "downloads", "apps"]
       .map((id) => document.getElementById(id))
       .filter(Boolean);
     const observer = new IntersectionObserver(
@@ -411,9 +432,6 @@ export default function AdminPanel() {
             <AdminNavLink href="#apps" icon="apps" active={activeSection === "apps"} onClick={() => setActiveSection("apps")}>
               Bots &amp; apps
             </AdminNavLink>
-            <AdminNavLink href="#faq" icon="faq" active={activeSection === "faq"} onClick={() => setActiveSection("faq")}>
-              FAQ
-            </AdminNavLink>
           </nav>
           <div className="admin-sidebar__account">
             {me?.avatar ? (
@@ -458,17 +476,17 @@ export default function AdminPanel() {
           )}
 
       <section className="section" id="profile">
-        <h2 className="section__title">profile</h2>
+        <h2 className="section__title">about you</h2>
         <div className="field">
           <label htmlFor="f-name">display name</label>
           <input id="f-name" maxLength={60} value={profile.name} onChange={setField("name")} />
         </div>
         <div className="field">
-          <label htmlFor="f-bio">bio</label>
+          <label htmlFor="f-bio">bio (one line under your name)</label>
           <textarea id="f-bio" maxLength={280} value={profile.bio} onChange={setField("bio")} />
         </div>
         <div className="field">
-          <label htmlFor="f-about">about me</label>
+          <label htmlFor="f-about">about me (paragraph on the homepage)</label>
           <textarea
             id="f-about"
             maxLength={600}
@@ -565,7 +583,7 @@ export default function AdminPanel() {
       </section>
 
       <section className="section" id="links">
-        <h2 className="section__title">links</h2>
+        <h2 className="section__title">social links</h2>
         <p className="hint" style={{ marginBottom: "var(--gap-sm)" }}>
           Links show an icon and label. The label also names the link for screen
           readers and picks the icon when the URL has no domain to read (like
@@ -650,7 +668,7 @@ export default function AdminPanel() {
 
       {["active", "past"].map((group) => (
         <section className="section" id={`mods-${group}`} key={group}>
-          <h2 className="section__title">mod experience — {group}</h2>
+          <h2 className="section__title">{group === "active" ? "channels you mod now" : "channels you used to mod"}</h2>
 
           {profile.experience[group].map((entry, i) => (
             <EntryCard
@@ -741,7 +759,7 @@ export default function AdminPanel() {
       </section>
 
       <section className="section" id="gear">
-        <h2 className="section__title">what i use</h2>
+        <h2 className="section__title">my setup (gear on /setup)</h2>
         <p className="hint">Add, reorder, or remove guide sections and products.</p>
         <div className="photo-check">
           <button className="btn" type="button" onClick={recheckPhotos} disabled={photoCheck?.running}>
@@ -778,7 +796,6 @@ export default function AdminPanel() {
 
       <DownloadsSection profile={profile} edit={edit} onStatus={setStatus} />
       <AppsSection profile={profile} edit={edit} />
-      <FaqSection profile={profile} edit={edit} />
 
 
       <section className="section" id="pages">
@@ -1050,7 +1067,7 @@ function ProjectsSection({ profile, edit }) {
   );
 }
 
-/* ---------- settings files, bots & apps, faq ---------- */
+/* ---------- settings files, bots & apps ---------- */
 
 const kb = (n) => (n >= 1024 * 1024 ? `${(n / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
 
@@ -1193,44 +1210,6 @@ function AppsSection({ profile, edit }) {
   );
 }
 
-function FaqSection({ profile, edit }) {
-  const items = profile.faq || [];
-  const patch = (i, change) =>
-    edit((p) => {
-      p.faq[i] = { ...p.faq[i], ...change };
-      return p;
-    });
-  return (
-    <section className="section" id="faq">
-      <h2 className="section__title">faq</h2>
-      <p className="hint" style={{ marginBottom: "var(--gap-sm)" }}>
-        Shown at the bottom of Work with me. Answers support links like [Tools page](/what-i-use), **bold** and lists.
-      </p>
-      {items.map((f, i) => (
-        <div className="entry" key={i}>
-          <div className="entry__head">
-            <span className="entry__title">{f.q || "(new question)"}</span>
-            <div className="entry__actions">
-              <button className="btn btn--icon" title="move up" onClick={() => edit((p) => ({ ...p, faq: move(p.faq, i, -1) }))}>↑</button>
-              <button className="btn btn--icon" title="move down" onClick={() => edit((p) => ({ ...p, faq: move(p.faq, i, 1) }))}>↓</button>
-              <button className="btn btn--icon btn--danger" title="remove" onClick={() => edit((p) => ({ ...p, faq: p.faq.filter((_, j) => j !== i) }))}>×</button>
-            </div>
-          </div>
-          <div className="grid">
-            <Field label="question" value={f.q} onChange={(e) => patch(i, { q: e.target.value })} maxLength={200} full />
-            <div className="field grid--full">
-              <label htmlFor={`f-faq-a-${i}`}>answer</label>
-              <textarea id={`f-faq-a-${i}`} rows={4} maxLength={2000} value={f.a} onChange={(e) => patch(i, { a: e.target.value })} />
-            </div>
-          </div>
-        </div>
-      ))}
-      <button className="btn" disabled={items.length >= 50} onClick={() => edit((p) => ({ ...p, faq: [...(p.faq || []), { q: "", a: "" }] }))}>
-        + add question
-      </button>
-    </section>
-  );
-}
 
 /* ---------- spotify ---------- */
 
@@ -1322,7 +1301,6 @@ function AdminIcon({ name }) {
     guides: <><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" /></>,
     download: <><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></>,
     apps: <><rect x="4" y="4" width="7" height="7" rx="1.5" /><rect x="13" y="4" width="7" height="7" rx="1.5" /><rect x="4" y="13" width="7" height="7" rx="1.5" /><rect x="13" y="13" width="7" height="7" rx="1.5" /></>,
-    faq: <><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01" /></>,
     gear: <><circle cx="12" cy="12" r="3" /><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.4-2.4L7.3 15a8 8 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a8 8 0 0 1-.1 2Z" /></>,
     discord: <><path d="M8 4.5c-1.6.3-3 .8-4.2 1.5C2 9 1.6 12 2 15c1.3 1 2.8 1.7 4.4 2.2l1-1.7M16 4.5c1.6.3 3 .8 4.2 1.5C22 9 22.4 12 22 15c-1.3 1-2.8 1.7-4.4 2.2l-1-1.7" /><path d="M7 16c3.3 1.3 6.7 1.3 10 0" /><circle cx="9" cy="11.5" r="1.3" /><circle cx="15" cy="11.5" r="1.3" /></>,
     work: <><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18" /></>,

@@ -183,6 +183,14 @@
   flex-shrink: 0;
 }
 
+/* Entries are collapsed to their title row; click the row to open one. */
+.entry__head { cursor: pointer; user-select: none; }
+.entry__title::before { content: "▸"; display: inline-block; width: 1.1em; color: var(--text-dim); transition: transform .15s; }
+.entry.is-open > .entry__head .entry__title::before { transform: rotate(90deg); }
+.entry:not(.is-open) > .entry__head { margin-bottom: 0; }
+.entry:not(.is-open) > :not(.entry__head) { display: none; }
+.entry:not(.is-open):hover { border-color: rgba(255, 255, 255, 0.18); }
+
 .grid {
   display: grid;
   grid-template-columns: 1fr 1fr;

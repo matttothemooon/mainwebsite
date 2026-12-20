@@ -376,19 +376,5 @@
       "url": "https://limerino.com/"
     }
   ],
-  "faq": [
-    {
-      "q": "Can you mod my channel?",
-      "a": "Maybe! I take on new communities when I have room. DM me on Discord and tell me about yours."
-    },
-    {
-      "q": "Which bots should I use?",
-      "a": "The ones I recommend are listed on the [Tools page](/what-i-use#apps)."
-    },
-    {
-      "q": "How do I use your Chatterino or FFZ settings?",
-      "a": "Download them from the [Tools page](/what-i-use#settings). The steps are under each file."
-    }
-  ],
   "modServer": "https://discord.gg/RMXvuqwcXj"
 }

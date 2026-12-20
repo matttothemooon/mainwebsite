@@ -1,15 +1,12 @@
 import "../home.css";
 import "../site.css";
 import "./work.css";
-import "../faq.css";
 import TopNav from "@/components/site/TopNav";
 import SiteFooter from "@/components/site/SiteFooter";
 import { getProfile } from "@/lib/storage";
 import { getLiveStatus, profileLogins } from "@/lib/twitch";
 import LiveProvider from "@/components/home/LiveProvider";
 import StreamerGrid from "@/components/home/StreamerGrid";
-import DiscordDm from "@/components/site/DiscordDm";
-import PageContent from "@/components/PageContent";
 import ServiceCards from "@/components/home/ServiceCards";
 
 export const revalidate = 60;
@@ -23,6 +20,9 @@ export const metadata = {
     url: "/work",
   },
 };
+
+const discordProfile = (links = []) =>
+  links.find((l) => /discord\.com\/users\/\d+/.test(l.url))?.url || "https://discord.com/users/436300903927119873";
 
 export default async function WorkPage() {
   const profile = await getProfile({ fresh: true });
@@ -71,29 +71,13 @@ export default async function WorkPage() {
 
         )}
 
-
-
-
         <section id="contact" className="sec" aria-labelledby="contact-title">
           <h2 id="contact-title" className="sec-title">Get in touch</h2>
-          <DiscordDm links={profile.links} />
+          <p className="contact-line">
+            DM me on Discord and tell me about your community:{" "}
+            <a href={discordProfile(profile.links)} target="_blank" rel="noopener noreferrer">open Discord</a>.
+          </p>
         </section>
-
-        {profile.faq?.length > 0 && (
-          <section id="faq" className="sec" aria-labelledby="faq-title">
-            <h2 id="faq-title" className="sec-title">Questions people ask</h2>
-            <div className="faq">
-              {profile.faq.map((f, i) => (
-                <details className="faq__item" key={i}>
-                  <summary>{f.q}</summary>
-                  <div className="faq__a">
-                    <PageContent content={f.a} />
-                  </div>
-                </details>
-              ))}
-            </div>
-          </section>
-        )}
       </main>
 
       <SiteFooter />
