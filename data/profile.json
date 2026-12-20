@@ -269,37 +269,14 @@
       }
     ]
   },
-  "discord": {
-    "hidden": [
-      "890069757217349632",
-      "552229963894620214",
-      "1559697449067618324",
-      "1505254289235247205",
-      "1529712719064727674",
-      "1544509721552355340",
-      "1551003474228027454",
-      "1490454967385850091",
-      "1517375084879282266",
-      "1459917776251654147"
-    ]
-  },
-  "home": {
-    "roles": [
-      "Community Mod",
-      "Streamer",
-      "Community Manager"
-    ],
-    "tags": [
-      "Moderation",
-      "Discord management",
-      "Bots & filters"
-    ]
-  },
   "themes": {
     "mode": "auto",
     "anniversary": "",
     "since": null
   },
+  "projects": [],
+  "timezone": "America/New_York",
+  "statsfm": "mattothemoon",
   "downloads": [
     {
       "id": "chatterino",
@@ -413,6 +390,5 @@
       "a": "Download them from the [Tools page](/what-i-use#settings). The steps are under each file."
     }
   ],
-  "modServer": "https://discord.gg/RMXvuqwcXj",
-  "timezone": "America/New_York"
+  "modServer": "https://discord.gg/RMXvuqwcXj"
 }
