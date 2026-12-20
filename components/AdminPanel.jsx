@@ -51,10 +51,8 @@ export default function AdminPanel() {
   const [twitchConnection, setTwitchConnection] = useState(null);
   const [followerCounts, setFollowerCounts] = useState(null);
   const [twitchCallbackUrl, setTwitchCallbackUrl] = useState("");
-  const [discordConnection, setDiscordConnection] = useState(null);
   const [spotifyInfo, setSpotifyInfo] = useState(null); // { enabled, connection, callbackUrl }
   const [imageKey, setImageKey] = useState("");
-  const [discordServers, setDiscordServers] = useState(null);
   const [photoCheck, setPhotoCheck] = useState(null); // { running, summary, problems }
   const [devBypass, setDevBypass] = useState(false);
   const [status, setStatus] = useState({ text: "", kind: "" });
@@ -81,31 +79,12 @@ export default function AdminPanel() {
         setTwitchConnection(data.twitchConnection || null);
         setFollowerCounts(data.followerCounts || null);
         setTwitchCallbackUrl(data.twitchCallbackUrl || "");
-        setDiscordConnection(data.discordConnection || null);
-        setDiscordServers(data.discordServers || null);
         setSpotifyInfo(data.spotify || null);
         setImageKey(data.imageUploadKey || "");
 
         // Result of coming back from Discord's or Twitch's sign-in page.
         const query = new URLSearchParams(window.location.search);
         const detail = query.get("detail");
-
-        const discordOutcome = query.get("discord");
-        const discordMessages = {
-          connected: ["Discord connected. Your servers are listed under Discord servers.", "ok"],
-          cancelled: ["Discord connection was cancelled.", "err"],
-          expired: ["Discord connection took too long or came from another tab. Try again.", "err"],
-          "signed-out": ["Your admin session ended. Sign in and try again.", "err"],
-          error: ["Discord connection failed.", "err"],
-          "not-configured": ["Discord login isn't configured on this deployment.", "err"],
-        };
-        if (discordMessages[discordOutcome]) {
-          setStatus({
-            text: discordMessages[discordOutcome][0] + (detail ? ` Reason: ${detail}` : ""),
-            kind: discordMessages[discordOutcome][1],
-          });
-          window.history.replaceState(null, "", window.location.pathname + window.location.hash);
-        }
 
         const spotifyOutcome = query.get("spotify");
         const spotifyMessages = {
@@ -162,7 +141,7 @@ export default function AdminPanel() {
 
   useEffect(() => {
     if (state !== "ready") return;
-    const sections = ["profile", "links", "mods-active", "mods-past", "discord", "work", "pages", "projects", "gear", "downloads", "apps", "faq", "images", "haste"]
+    const sections = ["profile", "links", "mods-active", "mods-past", "work", "pages", "projects", "gear", "downloads", "apps", "faq", "images", "haste"]
       .map((id) => document.getElementById(id))
       .filter(Boolean);
     const observer = new IntersectionObserver(
@@ -400,14 +379,6 @@ export default function AdminPanel() {
               onClick={() => setActiveSection("mods-active")}
             >
               Mod list
-            </AdminNavLink>
-            <AdminNavLink
-              href="#discord"
-              icon="discord"
-              active={activeSection === "discord"}
-              onClick={() => setActiveSection("discord")}
-            >
-              Discord servers
             </AdminNavLink>
             <AdminNavLink
               href="#work"
@@ -730,107 +701,6 @@ export default function AdminPanel() {
           </button>
         </section>
       ))}
-
-      <section className="section" id="discord">
-        <h2 className="section__title">discord servers</h2>
-        <div className="twitch-connect">
-          {discordConnection ? (
-            <>
-              <span>
-                <b>Discord connected</b> as {discordConnection.username}. Servers you own or moderate are listed
-                below with member counts, refreshed every hour. Untick any you don&apos;t want on the site, then save.
-              </span>
-              <button
-                className="btn"
-                type="button"
-                onClick={async () => {
-                  const res = await fetch("/api/admin/discord/disconnect", { method: "POST" });
-                  if (res.ok) {
-                    setDiscordConnection(null);
-                    setDiscordServers(null);
-                    setStatus({ text: "Discord disconnected.", kind: "ok" });
-                  } else {
-                    setStatus({ text: "Could not disconnect Discord.", kind: "err" });
-                  }
-                }}
-              >
-                disconnect
-              </button>
-            </>
-          ) : (
-            <>
-              <span>
-                <b>Show the Discord servers you help run.</b> Connect your Discord account and the site lists the
-                servers you own or moderate, with live member and online counts.
-              </span>
-              <a
-                className="btn btn--primary"
-                href="/api/admin/discord/connect"
-                onClick={(e) => {
-                  if (dirty && !window.confirm("You have unsaved changes. Leave and connect Discord anyway?")) e.preventDefault();
-                }}
-              >
-                connect discord
-              </a>
-            </>
-          )}
-        </div>
-        {discordConnection && !discordServers?.length && (
-          <p className="hint">No servers found where you&apos;re the owner or have moderator permissions.</p>
-        )}
-        {discordServers?.length > 0 && (
-          <>
-            <div className="dc-admin__bulk">
-              <button className="btn" type="button" onClick={() => edit((p) => ({ ...p, discord: { hidden: [] } }))}>
-                show all
-              </button>
-              <button
-                className="btn"
-                type="button"
-                onClick={() => edit((p) => ({ ...p, discord: { hidden: discordServers.map((s) => s.id) } }))}
-              >
-                hide all
-              </button>
-              <span className="hint">
-                {discordServers.filter((s) => !(profile.discord?.hidden || []).includes(s.id)).length} of {discordServers.length} shown
-              </span>
-            </div>
-            <ul className="dc-admin">
-              {discordServers.map((s) => {
-                const shown = !(profile.discord?.hidden || []).includes(s.id);
-                return (
-                  <li key={s.id}>
-                    <label>
-                      <input
-                        type="checkbox"
-                        checked={shown}
-                        onChange={(e) =>
-                          edit((p) => {
-                            const hidden = new Set(p.discord?.hidden || []);
-                            if (e.target.checked) hidden.delete(s.id);
-                            else hidden.add(s.id);
-                            return { ...p, discord: { hidden: [...hidden] } };
-                          })
-                        }
-                      />
-                      {s.icon ? (
-                        // eslint-disable-next-line @next/next/no-img-element -- Discord CDN icon
-                        <img src={s.icon} alt="" width="28" height="28" />
-                      ) : (
-                        <span className="dc-admin__noicon" aria-hidden="true" />
-                      )}
-                      <span className="dc-admin__name">{s.name}</span>
-                      <span className="dc-admin__meta">
-                        {s.role} · {Number.isFinite(s.members) ? s.members.toLocaleString() : "?"} members
-                      </span>
-                    </label>
-                  </li>
-                );
-              })}
-            </ul>
-          </>
-        )}
-      </section>
 
       <section className="section" id="work">
         <h2 className="section__title">work with me</h2>

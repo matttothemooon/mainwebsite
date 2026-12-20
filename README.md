@@ -18,7 +18,7 @@ app/page.jsx                 homepage
 app/work, what-i-use, ...    the other pages (Work with me, Tools, guides, haste, raffle,
                              blocked-terms, commands)
 app/admin                    /admin
-app/api/admin/*              admin-only routes (profile, Twitch/Discord/Spotify connect, uploads, ...)
+app/api/admin/*              admin-only routes (profile, Twitch and Spotify connect, uploads, ...)
 app/api/auth/*               Discord login
 app/mod-kit/route.js         short link to the mod help Discord server
 app/img, app/i, api/img      private image uploader (upload key from the admin panel) and image links
@@ -28,7 +28,6 @@ lib/storage.js               profile storage and validation
 lib/auth.js                  session cookie, allowlist, OAuth state
 lib/seal.js                  encrypts saved OAuth refresh tokens
 lib/twitch.js, twitchAuth.js Twitch app token, live status, follower counts, mod sync
-lib/discordConnect.js        Discord servers you're staff in
 lib/spotify.js               Spotify now playing
 lib/blobStore.js             Vercel Blob (pastes via lib/haste.js, files via lib/files.js, images via lib/images.js)
 ```

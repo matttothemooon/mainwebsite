@@ -8,7 +8,7 @@ const nextConfig = {
   // Short, shareable link to the gear list.
   async redirects() {
     return [
-      { source: "/specs", destination: "/what-i-use#setup", permanent: false },
+      { source: "/specs", destination: "/setup", permanent: false },
       // Pages became posts.
       { source: "/pages", destination: "/posts", permanent: true },
       { source: "/pages/:slug", destination: "/posts/:slug", permanent: true },

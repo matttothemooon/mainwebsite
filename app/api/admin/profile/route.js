@@ -5,7 +5,6 @@ import { isConfigured } from "@/lib/twitch";
 import { getConnection, getFollowerCounts, callbackUrl } from "@/lib/twitchAuth";
 import * as spotify from "@/lib/spotify";
 import { uploadKey } from "@/lib/images";
-import { getConnection as getDiscordConnection, getStaffServers } from "@/lib/discordConnect";
 
 const NO_STORE = { "Cache-Control": "no-store" };
 
@@ -23,14 +22,10 @@ export async function GET(request) {
           [...profile.experience.active, ...profile.experience.past].map((e) => e.twitch)
         )
       : null;
-    const discord = await getDiscordConnection();
-    const discordServers = discord ? await getStaffServers() : null;
     const spotifyConnection = spotify.isConfigured() ? await spotify.getConnection() : null;
     return Response.json(
       {
         profile,
-        discordConnection: discord ? { username: discord.username, connectedAt: discord.connectedAt } : null,
-        discordServers,
         twitchEnabled: isConfigured(),
         twitchConnection: connection ? { login: connection.login, connectedAt: connection.connectedAt } : null,
         // Shown in the admin panel so it can be compared with the Twitch app's
@@ -70,6 +65,7 @@ export async function PUT(request) {
     revalidatePath("/");
     revalidatePath("/work");
     revalidatePath("/what-i-use");
+    revalidatePath("/setup");
     revalidatePath("/posts");
     revalidatePath("/posts/[slug]", "page");
     return Response.json({ profile }, { headers: NO_STORE });

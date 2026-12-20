@@ -38,7 +38,7 @@ export default async function Home() {
   const myLogin = ownLogin(profile);
   const [liveChannels, music] = await Promise.all([
     getLiveStatus(myLogin ? [myLogin] : []),
-    topMusic(profile.statsfm),
+    topMusic(profile.statsfm, { limit: 3 }),
   ]);
   const projects = profile.projects || [];
   const posts = publishedPosts(profile.pages);
@@ -51,13 +51,6 @@ export default async function Home() {
         <TopNav current="home" />
 
         <main className="pf-col">
-          <div className="banner">
-            <span className="banner__logo" role="img" aria-label={profile.name}>
-              <span className="banner__word">mattothemoon</span>
-              <span className="banner__sheen" aria-hidden="true" />
-            </span>
-          </div>
-
           <header className="intro">
             <LiveAvatar login={myLogin}>
               <DiscordAvatar />
@@ -98,7 +91,6 @@ export default async function Home() {
                 <h2 id="music-title" className="sec-title">Music</h2>
                 <a className="sec-link" href={music.profileUrl} target="_blank" rel="noopener noreferrer">stats.fm</a>
               </div>
-              <p className="sec-lede">What I&apos;ve played most the last 4 weeks.</p>
               {music.tracks.length > 0 && (
                 <ol className="rows music">
                   {music.tracks.map((t, i) => {
@@ -122,11 +114,6 @@ export default async function Home() {
                     );
                   })}
                 </ol>
-              )}
-              {music.artists.length > 0 && (
-                <p className="music__artists">
-                  Top artists: {music.artists.map((a) => a.name).join(", ")}
-                </p>
               )}
             </section>
           )}
@@ -163,22 +150,12 @@ export default async function Home() {
             </section>
           )}
 
-          <section className="sec" aria-labelledby="mod-title">
-            <h2 id="mod-title" className="sec-title">Modding</h2>
-            <p className="prose">
-              I&apos;ve modded Twitch chats and run Discord servers for over {profile.stats?.yearsModding || 10} years
-              {modded.length > 0 && <>, and right now I mod for {modded.slice(0, 3).join(", ")}{modded.length > 3 ? ` and ${modded.length - 3} more` : ""}</>}.
-              {" "}See <a href="/work">work with me</a> for what I do, or grab my free <a href="/what-i-use">mod tools</a>.
-            </p>
-          </section>
-
-          <section className="sec" aria-labelledby="contact-title">
-            <h2 id="contact-title" className="sec-title">Say hi</h2>
-            <p className="prose">
-              The easiest way to reach me is a{" "}
-              <a href={discordProfile(links)} target="_blank" rel="noopener noreferrer">DM on Discord</a>.
-            </p>
-          </section>
+          <p className="outro">
+            I&apos;ve also modded Twitch and Discord for {profile.stats?.yearsModding || 10}+ years
+            {modded.length > 0 && <> ({modded.slice(0, 2).join(", ")}{modded.length > 2 ? " and more" : ""})</>}:{" "}
+            <a href="/work">work with me</a> or grab my <a href="/what-i-use">mod tools</a>. The easiest way to reach me is a{" "}
+            <a href={discordProfile(links)} target="_blank" rel="noopener noreferrer">DM on Discord</a>.
+          </p>
         </main>
 
         <SiteFooter />

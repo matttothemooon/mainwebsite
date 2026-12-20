@@ -3,11 +3,6 @@ import "./seasons.css";
 import SeasonalDecor from "@/components/site/SeasonalDecor";
 import { getProfile } from "@/lib/storage";
 import { pickSeason } from "@/lib/seasons";
-import { Space_Grotesk } from "next/font/google";
-
-// Only the chrome banner wordmark uses a web font; everything else uses the
-// visitor's own system font.
-const banner = Space_Grotesk({ subsets: ["latin"], weight: ["700"], style: ["normal"], variable: "--font-banner", display: "swap" });
 
 export const viewport = {
   themeColor: "#0e1320",
@@ -40,7 +35,7 @@ export default async function RootLayout({ children }) {
   const { season, years } = pickSeason(new Date(), profile?.themes);
 
   return (
-    <html lang="en" className={banner.variable} data-season={season || undefined}>
+    <html lang="en" data-season={season || undefined}>
       <body>
         {children}
         <SeasonalDecor season={season} years={years} />

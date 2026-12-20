@@ -1,16 +1,15 @@
 import "./gear.css";
 import { getProfile } from "@/lib/storage";
-import GearGuide from "@/components/GearGuide";
 import SiteShell, { PageHeader } from "@/components/site/SiteShell";
 import SettingsDownloads from "@/components/SettingsDownloads";
 import Recommendations from "@/components/Recommendations";
 
 export const metadata = {
   title: "Tools · mattothemoon",
-  description: "Mod tools, my Chatterino and FFZ settings, and the apps and gear I use.",
+  description: "Free mod tools, my Chatterino and FFZ settings, and the bots and apps I use.",
   openGraph: {
     title: "Tools · mattothemoon",
-    description: "Mod tools, my Chatterino and FFZ settings, and the apps and gear I use.",
+    description: "Free mod tools, my Chatterino and FFZ settings, and the bots and apps I use.",
     url: "/what-i-use",
   },
 };
@@ -20,12 +19,13 @@ export default async function WhatIUsePage() {
   const discordServer = profile.modServer;
   const downloads = (profile.downloads || []).filter((d) => d.file);
   const recommendations = profile.recommendations || [];
-  const gearCount = profile.gear?.reduce((count, category) => count + (category.items?.length ?? 0), 0) ?? 0;
 
   return (
     <SiteShell current="tools">
       <PageHeader title="What I use">
-        <p className="page-head__lede">Mod tools, my settings, and the apps and gear I use.</p>
+        <p className="page-head__lede">
+          Free mod tools, my settings, and the bots and apps I use. My PC and desk gear is on <a href="/setup">my setup</a>.
+        </p>
       </PageHeader>
 
       <section className="sec sec--tight" aria-labelledby="free-tools-heading">
@@ -73,12 +73,6 @@ export default async function WhatIUsePage() {
 
 
 
-      {gearCount > 0 && (
-        <section className="sec sec--tight" id="setup" aria-labelledby="setup-heading">
-          <h2 id="setup-heading" className="sec-title sec-title--sm">My setup</h2>
-          <GearGuide gear={profile.gear} />
-        </section>
-      )}
     </SiteShell>
   );
 }

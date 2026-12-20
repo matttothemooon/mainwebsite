@@ -8,13 +8,8 @@ import { getProfile } from "@/lib/storage";
 import { getLiveStatus, profileLogins } from "@/lib/twitch";
 import LiveProvider from "@/components/home/LiveProvider";
 import StreamerGrid from "@/components/home/StreamerGrid";
-import { profileStats } from "@/lib/profileStats";
-import { withLiveFollowers } from "@/lib/twitchAuth";
-import { shownServers } from "@/lib/discordConnect";
-import DiscordServers from "@/components/home/DiscordServers";
 import DiscordDm from "@/components/site/DiscordDm";
 import PageContent from "@/components/PageContent";
-import StatsStrip from "@/components/home/StatsStrip";
 import ServiceCards from "@/components/home/ServiceCards";
 
 export const revalidate = 60;
@@ -30,9 +25,8 @@ export const metadata = {
 };
 
 export default async function WorkPage() {
-  const profile = await withLiveFollowers(await getProfile({ fresh: true }));
+  const profile = await getProfile({ fresh: true });
   const work = profile.work || { services: [] };
-  const servers = await shownServers(profile);
   const active = profile.experience?.active || [];
   const communities = [
     ...active.map((e) => ({ ...e, past: false })),
@@ -58,7 +52,6 @@ export default async function WorkPage() {
               </span>
             ) : null}
           </div>
-          <StatsStrip stats={profileStats(profile, { servers })} />
         </header>
 
         {work.services?.length > 0 && (
@@ -79,12 +72,6 @@ export default async function WorkPage() {
         )}
 
 
-        {servers.length > 0 && (
-          <section className="sec" aria-labelledby="dc-title">
-            <h2 id="dc-title" className="sec-title">Discord servers I help run</h2>
-            <DiscordServers servers={servers} />
-          </section>
-        )}
 
 
         <section id="contact" className="sec" aria-labelledby="contact-title">
