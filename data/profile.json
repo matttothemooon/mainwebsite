@@ -322,12 +322,6 @@
     },
     {
       "category": "Discord bots",
-      "name": "Carl-bot",
-      "note": "Reaction roles, logging and automod.",
-      "url": "https://carl.gg"
-    },
-    {
-      "category": "Discord bots",
       "name": "bleed",
       "note": "Multipurpose Discord bot.",
       "url": "https://bleed.bot/"
