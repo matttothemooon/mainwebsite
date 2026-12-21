@@ -76,7 +76,7 @@
   .pf-page { padding-top: 16px; }
 }
 
-/* Wider column for tools like the pastebin. */
+/* Footer links. */
 .pf-foot__links { display: inline-flex; align-items: center; gap: 16px; }
 .pf-foot__links a { color: var(--pf-soft); transition: color .2s; }
 .pf-foot__links a:hover { color: var(--ink); }

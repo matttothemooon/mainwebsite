@@ -32,8 +32,7 @@ function loadFonts() {
 const clip = (s, n) => (s && s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s || "");
 
 // eyebrow: small grey line above the title; title: the big text; subtitle: one muted line;
-// code: optional lines shown in a code box (pastes).
-export async function ogImage({ eyebrow = "", title = "mattothemoon", subtitle = "", code = null } = {}) {
+export async function ogImage({ eyebrow = "", title = "mattothemoon", subtitle = "" } = {}) {
   const t = clip(title, 70);
   const titleSize = t.length > 40 ? 64 : t.length > 22 ? 80 : 104;
 
@@ -71,30 +70,6 @@ export async function ogImage({ eyebrow = "", title = "mattothemoon", subtitle =
       {subtitle && (
         <div style={{ display: "flex", marginTop: 22, maxWidth: 980, color: "#d2d9e8", fontSize: 32, lineHeight: 1.35 }}>
           {clip(subtitle, 110)}
-        </div>
-      )}
-      {code && (
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            marginTop: 26,
-            padding: "22px 26px",
-            border: "1px solid rgba(255,255,255,0.18)",
-            borderRadius: 18,
-            background: "#151b2b",
-            fontFamily: "monospace",
-            fontSize: 24,
-            lineHeight: 1.5,
-            color: "#d2d9e8",
-          }}
-        >
-          {code.map((line, i) => (
-            <div key={i} style={{ display: "flex" }}>
-              <span style={{ width: 44, color: "#6b7690" }}>{i + 1}</span>
-              <span style={{ whiteSpace: "pre" }}>{clip(line, 62) || " "}</span>
-            </div>
-          ))}
         </div>
       )}
 
