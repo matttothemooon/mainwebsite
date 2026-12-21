@@ -1,6 +1,7 @@
 "use client";
 
 import { useLive } from "./LiveProvider";
+import { formatFollowers } from "@/lib/streamerCard";
 
 const loginOf = (entry) => String(entry.twitch || "").toLowerCase();
 
@@ -40,7 +41,7 @@ export default function StreamerGrid({ communities = [], activeCount = 0 }) {
           const Tag = entry.url ? "a" : "div";
           const sub = live
             ? [data.game, formatViewers(data.viewers)].filter(Boolean).join(" · ") || "Live on Twitch"
-            : `${entry.role}${entry.past && entry.date ? ` · ${entry.date}` : ""}`;
+            : [entry.role, entry.past && entry.date, !entry.past && formatFollowers(entry.followers)].filter(Boolean).join(" · ");
           const label = `${entry.name}${live ? ", live now on Twitch" : ""}`;
 
           return (

@@ -4,6 +4,9 @@ import "./work.css";
 import TopNav from "@/components/site/TopNav";
 import SiteFooter from "@/components/site/SiteFooter";
 import { getProfile } from "@/lib/storage";
+import { withLiveFollowers } from "@/lib/twitchAuth";
+import { profileStats } from "@/lib/profileStats";
+import StatsStrip from "@/components/home/StatsStrip";
 import { getLiveStatus, profileLogins } from "@/lib/twitch";
 import LiveProvider from "@/components/home/LiveProvider";
 import StreamerGrid from "@/components/home/StreamerGrid";
@@ -25,7 +28,8 @@ const discordProfile = (links = []) =>
   links.find((l) => /discord\.com\/users\/\d+/.test(l.url))?.url || "https://discord.com/users/436300903927119873";
 
 export default async function WorkPage() {
-  const profile = await getProfile({ fresh: true });
+  // Follower counts come from Twitch when it is connected in the admin panel.
+  const profile = await withLiveFollowers(await getProfile({ fresh: true }));
   const work = profile.work || { services: [] };
   const active = profile.experience?.active || [];
   const communities = [
@@ -52,6 +56,7 @@ export default async function WorkPage() {
               </span>
             ) : null}
           </div>
+          <StatsStrip stats={profileStats(profile)} />
         </header>
 
         {work.services?.length > 0 && (
