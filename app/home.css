@@ -117,7 +117,7 @@ body:has(.pf) {
 .outro a:hover, .contact-line a:hover { text-decoration-color: currentColor; }
 .sec-link { font-size: 14px; }
 
-/* ---------- simple rows: posts, projects, music ---------- */
+/* ---------- simple rows: posts and music ---------- */
 .rows { margin: 14px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--pf-line); }
 .rows > li { border-bottom: 1px solid var(--pf-line); }
 .row { display: flex; align-items: center; gap: 14px; padding: 12px 2px; }

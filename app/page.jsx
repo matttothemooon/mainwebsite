@@ -40,7 +40,6 @@ export default async function Home() {
     getLiveStatus(myLogin ? [myLogin] : []),
     topMusic(profile.statsfm, { limit: 3 }),
   ]);
-  const projects = profile.projects || [];
   const posts = publishedPosts(profile.pages);
   const modded = (profile.experience?.active || []).map((e) => e.name).filter(Boolean);
 
@@ -115,28 +114,6 @@ export default async function Home() {
                   })}
                 </ol>
               )}
-            </section>
-          )}
-
-          {projects.length > 0 && (
-            <section className="sec" aria-labelledby="projects-title">
-              <h2 id="projects-title" className="sec-title">Projects</h2>
-              <ul className="rows">
-                {projects.map((pr, i) => {
-                  const Tag = pr.url ? "a" : "div";
-                  return (
-                    <li key={`${pr.title}-${i}`}>
-                      <Tag className="row" {...(pr.url ? { href: pr.url, ...(pr.url.startsWith("/") ? {} : { target: "_blank", rel: "noopener noreferrer" }) } : {})}>
-                        <span className="row__title">
-                          {pr.title}
-                          {pr.description && <span className="row__sub">{pr.description}</span>}
-                        </span>
-                        {pr.year && <span className="row__meta">{pr.year}</span>}
-                      </Tag>
-                    </li>
-                  );
-                })}
-              </ul>
             </section>
           )}
 

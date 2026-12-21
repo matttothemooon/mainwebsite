@@ -160,7 +160,7 @@ export default function AdminPanel() {
 
   useEffect(() => {
     if (state !== "ready") return;
-    const sections = ["profile", "links", "mods-active", "mods-past", "work", "pages", "projects", "gear", "downloads", "apps"]
+    const sections = ["profile", "links", "mods-active", "mods-past", "work", "pages", "gear", "downloads", "apps"]
       .map((id) => document.getElementById(id))
       .filter(Boolean);
     const observer = new IntersectionObserver(
@@ -414,9 +414,6 @@ export default function AdminPanel() {
               onClick={() => setActiveSection("pages")}
             >
               Posts
-            </AdminNavLink>
-            <AdminNavLink href="#projects" icon="apps" active={activeSection === "projects"} onClick={() => setActiveSection("projects")}>
-              Projects
             </AdminNavLink>
             <AdminNavLink
               href="#gear"
@@ -883,7 +880,6 @@ export default function AdminPanel() {
         </button>
       </section>
 
-      <ProjectsSection profile={profile} edit={edit} />
 
       <div className="savebar">
         <button className="btn" onClick={save} disabled={saving}>
@@ -1020,50 +1016,6 @@ function ModSync({ profile, edit, dirty }) {
       )}
       {(missing.length > 0 || gone.length > 0) && <p className="hint">Changes apply to the lists below; remember to save.</p>}
     </div>
-  );
-}
-
-/* ---------- projects ---------- */
-
-function ProjectsSection({ profile, edit }) {
-  const items = profile.projects || [];
-  const patch = (i, change) =>
-    edit((p) => {
-      p.projects[i] = { ...p.projects[i], ...change };
-      return p;
-    });
-  return (
-    <section className="section" id="projects">
-      <h2 className="section__title">projects</h2>
-      <p className="hint" style={{ marginBottom: "var(--gap-sm)" }}>
-        Things you&apos;ve made or are working on. Shown on the homepage in this order; the section hides when empty.
-      </p>
-      {items.map((pr, i) => (
-        <div className="entry" key={i}>
-          <div className="entry__head">
-            <span className="entry__title">{pr.title || "(new project)"}</span>
-            <div className="entry__actions">
-              <button className="btn btn--icon" title="move up" onClick={() => edit((p) => ({ ...p, projects: move(p.projects, i, -1) }))}>↑</button>
-              <button className="btn btn--icon" title="move down" onClick={() => edit((p) => ({ ...p, projects: move(p.projects, i, 1) }))}>↓</button>
-              <button className="btn btn--icon btn--danger" title="remove" onClick={() => edit((p) => ({ ...p, projects: p.projects.filter((_, j) => j !== i) }))}>×</button>
-            </div>
-          </div>
-          <div className="grid">
-            <Field label="name" value={pr.title} onChange={(e) => patch(i, { title: e.target.value })} maxLength={80} />
-            <Field label="year or status" value={pr.year} onChange={(e) => patch(i, { year: e.target.value })} maxLength={20} placeholder="2026, or in progress" />
-            <Field label="link (optional)" value={pr.url} onChange={(e) => patch(i, { url: e.target.value })} maxLength={500} placeholder="https://" />
-            <Field label="one line about it" value={pr.description} onChange={(e) => patch(i, { description: e.target.value })} maxLength={300} />
-          </div>
-        </div>
-      ))}
-      <button
-        className="btn"
-        disabled={items.length >= 30}
-        onClick={() => edit((p) => ({ ...p, projects: [...(p.projects || []), { title: "", description: "", url: "", year: "" }] }))}
-      >
-        + add project
-      </button>
-    </section>
   );
 }
 
