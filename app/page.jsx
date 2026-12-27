@@ -15,7 +15,6 @@ import PostList, { publishedPosts } from "@/components/PostList";
 import { getLiveStatus, ownLogin, profileLogins } from "@/lib/twitch";
 import { withLiveFollowers } from "@/lib/twitchAuth";
 import { profileStats } from "@/lib/profileStats";
-import { topMusic } from "@/lib/statsfm";
 
 // The whole site on one page; the content comes from the profile, so the
 // admin panel keeps controlling it. The admin panel revalidates this path on save.
@@ -55,10 +54,7 @@ export default async function Home() {
   // The Discord profile link is used for "DM me"; the row shows the server.
   const socials = links.filter((l) => !/discord\.com\/users\//i.test(l.url));
   const myLogin = ownLogin(profile);
-  const [liveChannels, music] = await Promise.all([
-    getLiveStatus(profileLogins(profile)),
-    topMusic(profile.statsfm, { limit: 3 }),
-  ]);
+  const liveChannels = await getLiveStatus(profileLogins(profile));
   const work = profile.work || { services: [] };
   const active = profile.experience?.active || [];
   const communities = [
@@ -69,9 +65,6 @@ export default async function Home() {
   const apps = groupApps(profile.recommendations);
   const posts = publishedPosts(profile.pages);
   const tools = [
-    { href: "/raffle", title: "Chat raffle", text: "People type a keyword in Twitch chat to enter, then you draw a winner." },
-    { href: "/blocked-terms", title: "Blocked-terms generator", text: "Every spelling people use to dodge a filter, ready for AutoMod." },
-    { href: "/commands", title: "Mod command cheat sheet", text: "Twitch, Fossabot and Nightbot commands to search and copy." },
     { href: "/setup", title: "My setup", text: "My PC, peripherals and desk gear." },
     ...(profile.modServer ? [{ href: profile.modServer, title: "Mod help Discord", text: "Ask modding questions in my Discord server." }] : []),
   ];
@@ -133,7 +126,7 @@ export default async function Home() {
           )}
 
           <section id="tools" className="sec" aria-labelledby="tools-title">
-            <h2 id="tools-title" className="sec-title">Tools</h2>
+            <h2 id="tools-title" className="sec-title">Setup &amp; settings</h2>
             <ul className="rows">
               {tools.map((t) => (
                 <li key={t.href}>
@@ -182,37 +175,6 @@ export default async function Home() {
                   </div>
                 ))}
               </dl>
-            </section>
-          )}
-
-          {music && (
-            <section id="music" className="sec" aria-labelledby="music-title">
-              <div className="sec-head">
-                <h2 id="music-title" className="sec-title">Music</h2>
-                <a className="sec-link" href={music.profileUrl} target="_blank" rel="noopener noreferrer">stats.fm</a>
-              </div>
-              <ol className="rows music">
-                {music.tracks.map((t, i) => {
-                  const Tag = t.url ? "a" : "div";
-                  return (
-                    <li key={`${t.title}-${i}`}>
-                      <Tag className="row" {...(t.url ? { href: t.url, target: "_blank", rel: "noopener noreferrer" } : {})}>
-                        {t.art ? (
-                          // eslint-disable-next-line @next/next/no-img-element -- stats.fm album art
-                          <img className="music__art" src={t.art} alt="" width="40" height="40" loading="lazy" />
-                        ) : (
-                          <span className="music__art" aria-hidden="true" />
-                        )}
-                        <span className="row__title">
-                          {t.title}
-                          <span className="row__sub">{t.artist}</span>
-                        </span>
-                        {t.streams !== null && <span className="row__meta">{t.streams} plays</span>}
-                      </Tag>
-                    </li>
-                  );
-                })}
-              </ol>
             </section>
           )}
 

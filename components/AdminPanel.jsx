@@ -536,13 +536,6 @@ export default function AdminPanel() {
           placeholder="invite code"
         />
         <Field
-          label="stats.fm username (music section)"
-          value={profile.statsfm || ""}
-          onChange={(e) => edit((p) => ({ ...p, statsfm: e.target.value.trim() }))}
-          maxLength={40}
-          placeholder="mattothemoon"
-        />
-        <Field
           label="your time zone (clock in the top bar)"
           value={profile.timezone || ""}
           onChange={(e) => edit((p) => ({ ...p, timezone: e.target.value.trim() }))}

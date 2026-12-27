@@ -1,7 +1,7 @@
 # mainwebsite
 
 Personal site for [mattothemoon.xyz](https://mattothemoon.xyz): profile, mod list, guides, free mod tools, gear,
-a "work with me" page, posts, music from stats.fm and a Twitch chat raffle, all edited from a Discord-locked admin panel.
+what I do, the channels I mod for, my settings and setup, and posts, all edited from a Discord-locked admin panel.
 
 ## Stack
 
@@ -14,9 +14,8 @@ a "work with me" page, posts, music from stats.fm and a Twitch chat raffle, all 
 ## Structure
 
 ```
-app/page.jsx                 the whole site on one page (intro, work, channels, tools, apps, music, posts)
-app/raffle, blocked-terms,   the tools linked from the homepage, plus /setup (gear) and /posts
-commands, setup, posts
+app/page.jsx                 the whole site on one page (intro, work, channels, settings, apps, posts)
+app/setup, app/posts         gear list and posts, linked from the homepage
 app/admin                    /admin
 app/api/admin/*              admin-only routes (profile, Twitch and Spotify connect, uploads, ...)
 app/api/auth/*               Discord login

@@ -17,6 +17,10 @@ const nextConfig = {
       // The site is one page now; old page links land on their section.
       { source: "/work", destination: "/#work", permanent: false },
       { source: "/what-i-use", destination: "/#tools", permanent: false },
+      // Removed tools: old links land on the homepage.
+      { source: "/raffle/:path*", destination: "/", permanent: false },
+      { source: "/blocked-terms", destination: "/", permanent: false },
+      { source: "/commands", destination: "/", permanent: false },
     ];
   },
 
