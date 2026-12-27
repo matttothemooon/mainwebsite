@@ -1,4 +1,4 @@
-// What's playing on Spotify right now, for the homepage.
+// What's playing on Spotify right now (or the last song), for the homepage.
 // Cached briefly at the edge so visitors don't each hit Spotify.
 import { nowPlaying } from "@/lib/spotify";
 
