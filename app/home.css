@@ -160,7 +160,6 @@ a.np:hover { border-color: var(--pf-line-hi); background: var(--pf-card-hi); }
 .np__icon svg { width: 20px; height: 20px; fill: currentColor; }
 .np__icon img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
 .np__icon--spotify { color: var(--accent-soft); }
-.np__icon--discord { color: var(--accent-soft); }
 .np__badge { position: absolute; right: -4px; bottom: -4px; display: grid; place-items: center; width: 16px; height: 16px; border: 2px solid var(--pf-bg); border-radius: 50%; background: var(--pf-bg); }
 .np__badge svg { width: 100%; height: 100%; }
 .np__text { display: flex; flex: 1; flex-direction: column; min-width: 0; overflow: hidden; white-space: nowrap; line-height: 1.35; }

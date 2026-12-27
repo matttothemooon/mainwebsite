@@ -1173,8 +1173,8 @@ function SpotifyConnect({ info, setInfo, setStatus, dirty }) {
       ) : info.connection ? (
         <>
           <span>
-            <b>Spotify connected</b> as {info.connection.name}. The homepage shows what you&apos;re playing, or your
-            last song.
+            <b>Spotify connected</b> as {info.connection.name}. The homepage shows the song you&apos;re playing
+            right now.
           </span>
           <button
             className="btn"
