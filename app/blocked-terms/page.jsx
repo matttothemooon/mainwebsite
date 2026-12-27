@@ -14,8 +14,8 @@ export const metadata = {
 
 export default function BlockedTermsPage() {
   return (
-    <SiteShell current="tools">
-      <PageHeader title="Blocked-terms generator" back={{ href: "/what-i-use", label: "Tools" }}>
+    <SiteShell>
+      <PageHeader title="Blocked-terms generator" back={{ href: "/#tools", label: "Home" }}>
         <p className="page-head__lede">
           Type a word and get the spellings people use to get around filters, like sc4m, s c a m or ѕсаm with
           look-alike letters. Copy them into Twitch Blocked Terms, Discord AutoMod, Fossabot or Chatterino.

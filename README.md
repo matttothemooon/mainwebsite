@@ -14,9 +14,9 @@ a "work with me" page, posts, music from stats.fm and a Twitch chat raffle, all 
 ## Structure
 
 ```
-app/page.jsx                 homepage
-app/work, what-i-use, ...    the other pages (Work with me, Tools, posts, setup, raffle,
-                             blocked-terms, commands)
+app/page.jsx                 the whole site on one page (intro, work, channels, tools, apps, music, posts)
+app/raffle, blocked-terms,   the tools linked from the homepage, plus /setup (gear) and /posts
+commands, setup, posts
 app/admin                    /admin
 app/api/admin/*              admin-only routes (profile, Twitch and Spotify connect, uploads, ...)
 app/api/auth/*               Discord login

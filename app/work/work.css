@@ -1,8 +1,0 @@
-/* "Work with me" page; builds on the home page styles. */
-.work { padding-top: 32px; }
-.work-hero h1 { font-size: clamp(30px, 5vw, 40px); font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
-.work-intro { max-width: 60ch; margin: 12px 0 0; color: var(--pf-soft); font-size: 16px; line-height: 1.7; }
-
-@media (max-width: 560px) {
-  .work { padding-top: 16px; }
-}

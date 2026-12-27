@@ -8,7 +8,7 @@ export async function POST(request) {
   try {
     await clearConnection();
     revalidatePath("/");
-    revalidatePath("/work");
+
     return Response.json({ ok: true });
   } catch (err) {
     console.error("Twitch disconnect failed:", err);

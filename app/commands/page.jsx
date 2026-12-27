@@ -15,8 +15,8 @@ export const metadata = {
 
 export default function CommandsPage() {
   return (
-    <SiteShell current="tools">
-      <PageHeader title="Mod command cheat sheet" back={{ href: "/what-i-use", label: "Tools" }}>
+    <SiteShell>
+      <PageHeader title="Mod command cheat sheet" back={{ href: "/#tools", label: "Home" }}>
         <p className="page-head__lede">
           The Twitch, Fossabot and Nightbot commands mods actually use, in one searchable list. Replace{" "}
           <code>username</code> and the example values with your own.

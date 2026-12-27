@@ -60,8 +60,6 @@ export async function PUT(request) {
   try {
     await saveProfile(profile);
     revalidatePath("/");
-    revalidatePath("/work");
-    revalidatePath("/what-i-use");
     revalidatePath("/setup");
     revalidatePath("/posts");
     revalidatePath("/posts/[slug]", "page");

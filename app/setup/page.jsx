@@ -1,4 +1,4 @@
-import "../what-i-use/gear.css";
+import "./gear.css";
 import { getProfile } from "@/lib/storage";
 import GearGuide from "@/components/GearGuide";
 import SiteShell, { PageHeader } from "@/components/site/SiteShell";
@@ -14,8 +14,8 @@ export const metadata = {
 export default async function SetupPage() {
   const { gear = [] } = await getProfile({ fresh: true });
   return (
-    <SiteShell current="tools">
-      <PageHeader title="My setup" back={{ href: "/what-i-use", label: "Tools" }}>
+    <SiteShell>
+      <PageHeader title="My setup" back={{ href: "/#tools", label: "Home" }}>
         <p className="page-head__lede">My PC, peripherals and desk gear.</p>
       </PageHeader>
       <div className="sec sec--tight">

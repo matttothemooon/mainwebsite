@@ -5,10 +5,10 @@ import SiteFooter from "./SiteFooter";
 
 // The frame every inner page shares with the home page: nav, centred column
 // and footer.
-export default function SiteShell({ current, children }) {
+export default function SiteShell({ children }) {
   return (
     <div className="pf">
-      <TopNav current={current} />
+      <TopNav />
       <main className="pf-col pf-page">{children}</main>
       <SiteFooter />
     </div>

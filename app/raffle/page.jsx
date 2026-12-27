@@ -15,8 +15,8 @@ export const metadata = {
 
 export default function RafflePage() {
   return (
-    <SiteShell current="tools">
-      <PageHeader title="Twitch chat raffle" back={{ href: "/what-i-use", label: "Tools" }}>
+    <SiteShell>
+      <PageHeader title="Twitch chat raffle" back={{ href: "/#tools", label: "Home" }}>
         <p className="page-head__lede">
           Pick a channel and a keyword. Everyone who types it in chat is entered, then draw a winner and watch
           whether they answer.

@@ -33,7 +33,7 @@ export default async function PostPage({ params }) {
   if (!page) notFound();
 
   return (
-    <SiteShell current="posts">
+    <SiteShell>
       <article>
         <PageHeader title={page.title} back={{ href: "/posts", label: "Posts" }}>
           {page.date && (

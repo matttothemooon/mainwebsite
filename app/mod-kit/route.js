@@ -4,5 +4,5 @@ import { getProfile } from "@/lib/storage";
 
 export async function GET() {
   const { modServer } = await getProfile();
-  return new Response(null, { status: 307, headers: { Location: modServer || "/what-i-use" } });
+  return new Response(null, { status: 307, headers: { Location: modServer || "/#tools" } });
 }

@@ -64,30 +64,7 @@ body:has(.pf) {
   font-weight: 700;
   letter-spacing: -.02em;
 }
-.topnav__links { display: flex; align-items: center; gap: 20px; }
-.topnav__links a.topnav__brand { margin-right: 4px; color: var(--pf-text); font-size: 16px; }
 .clock { color: var(--pf-muted); font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.topnav__links a {
-  position: relative;
-  padding: 4px 0;
-  color: var(--pf-muted);
-  font-size: 14px;
-  font-weight: 500;
-  white-space: nowrap;
-  transition: color .2s;
-}
-.topnav__links a:hover { color: var(--pf-text); }
-.topnav__links a[aria-current="page"] { color: var(--pf-text); }
-.topnav__links a[aria-current="page"]::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  bottom: -2px;
-  left: 0;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--pf-text);
-}
 
 
 /* ---------- intro ---------- */
@@ -111,10 +88,9 @@ body:has(.pf) {
 .links-line a:hover, .sec-link:hover { text-decoration-color: currentColor; }
 .now:has(.np) { margin-top: 24px; }
 
-.outro { margin: 72px 0 0; padding-top: 24px; border-top: 1px solid var(--pf-line); color: var(--pf-muted); font-size: 15px; line-height: 1.75; }
 .contact-line { margin: 10px 0 0; color: var(--pf-soft); font-size: 16px; line-height: 1.75; }
-.outro a, .contact-line a { color: var(--pf-text); text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .25); text-underline-offset: 3px; }
-.outro a:hover, .contact-line a:hover { text-decoration-color: currentColor; }
+.contact-line a { color: var(--pf-text); text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .25); text-underline-offset: 3px; }
+.contact-line a:hover { text-decoration-color: currentColor; }
 .sec-link { font-size: 14px; }
 
 /* ---------- simple rows: posts and music ---------- */
@@ -233,7 +209,6 @@ a.np:hover { border-color: var(--pf-line-hi); background: var(--pf-card-hi); }
 }
 a.card:hover { border-color: rgba(255, 255, 255, .3); background: var(--pf-card-hi); }
 
-.arrow { width: 14px; height: 14px; flex: none; }
 
 /* what I do */
 .services { display: grid; gap: 18px; max-width: 64ch; margin: 18px 0 0; padding: 0; list-style: none; }
@@ -281,7 +256,6 @@ a.st.is-live:hover .st__live { border-color: var(--pf-card-hi); }
 .guide { display: flex; flex-direction: column; gap: 4px; padding: 18px 20px; }
 .guide h3 { font-size: 18px; font-weight: 600; }
 .guide p { margin: 2px 0 0; color: var(--pf-soft); }
-.arrow { transition: transform .2s; }
 
 /* contact */
 
@@ -315,17 +289,12 @@ a.st.is-live:hover .st__live { border-color: var(--pf-card-hi); }
 @media (max-width: 560px) {
   .pf-col { padding: 16px 16px 0; }
   .topnav { padding: 14px 16px; }
-  .topnav__links { gap: 14px; }
-  .topnav__links a { font-size: 13px; }
   .sec { padding-top: 72px; }
   .guides { grid-template-columns: 1fr; }
   .service { padding: 18px; gap: 14px; }
 }
 @media (max-width: 420px) {
   .topnav { gap: 10px; padding-inline: 14px; }
-  .topnav__links { gap: 11px; }
-  .topnav__links a.topnav__brand { margin-right: 0; font-size: 15px; }
-  .nav-long { display: none; }
   .clock__date { display: none; }
 }
 
@@ -395,11 +364,19 @@ a.st.is-live:hover .st__live { border-color: var(--pf-card-hi); }
 .self-live__chat { border-left: 1px solid var(--pf-line); }
 
 /* ---------- availability chip ---------- */
-.chip--open { color: var(--pf-soft); transition: border-color .2s, color .2s; }
-.chip--open:hover { border-color: rgba(255, 255, 255, .3); color: var(--ink); }
 .chip__dot { width: 8px; height: 8px; border-radius: 50%; background: #a8d8ad; box-shadow: 0 0 0 3px rgba(168, 216, 173, .2); }
 
 /* ---------- stats, as a line of text ---------- */
 .stats { margin: 20px 0 0; color: var(--pf-muted); font-size: 15px; }
 .stats b { color: var(--pf-text); font-weight: 600; }
 
+
+.sec-note { display: inline-flex; align-items: center; gap: 8px; color: var(--pf-soft); font-size: 14px; }
+/* Bots & apps: one line per category. */
+.apps { display: grid; gap: 10px; margin: 14px 0 0; }
+.apps > div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 12px; }
+.apps dt { color: var(--pf-muted); font-size: 14px; }
+.apps dd { margin: 0; color: var(--pf-soft); font-size: 15px; }
+.apps a { color: var(--pf-text); text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .25); text-underline-offset: 3px; }
+.apps a:hover { text-decoration-color: currentColor; }
+@media (max-width: 560px) { .apps > div { grid-template-columns: 1fr; gap: 2px; } }

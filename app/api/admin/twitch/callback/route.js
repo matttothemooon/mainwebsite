@@ -31,7 +31,7 @@ export async function GET(request) {
     const account = await exchangeCode(url.searchParams.get("code"), callbackUrl(request));
     await saveConnection(account);
     revalidatePath("/");
-    revalidatePath("/work");
+
     return back(request, "connected");
   } catch (err) {
     console.error("Twitch connect failed:", err);

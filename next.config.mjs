@@ -13,7 +13,10 @@ const nextConfig = {
       { source: "/pages", destination: "/posts", permanent: true },
       { source: "/pages/:slug", destination: "/posts/:slug", permanent: true },
       // The FAQ was removed; old links land on Work with me.
-      { source: "/faq", destination: "/work", permanent: false },
+      { source: "/faq", destination: "/", permanent: false },
+      // The site is one page now; old page links land on their section.
+      { source: "/work", destination: "/#work", permanent: false },
+      { source: "/what-i-use", destination: "/#tools", permanent: false },
     ];
   },
 

@@ -13,7 +13,7 @@ export const metadata = {
 export default async function PostsPage() {
   const { pages = [] } = await getProfile({ fresh: true });
   return (
-    <SiteShell current="posts">
+    <SiteShell>
       <PageHeader title="Posts" />
       <div className="sec sec--tight">
         <PostList posts={pages} empty="Nothing here yet." />
