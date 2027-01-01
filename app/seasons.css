@@ -8,7 +8,7 @@
   width: var(--size);
   height: var(--size);
   border-radius: 50%;
-  background: #fff;
+  background: var(--c-text, #fff);
   opacity: .55;
   filter: blur(.5px);
   animation: season-fall linear infinite;

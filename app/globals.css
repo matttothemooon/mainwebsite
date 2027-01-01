@@ -1,15 +1,20 @@
 :root {
-  /* Site palette: midnight navy. */
-  --tone: #0e1320;
-  --tone-700: #151b2b;
-  --tone-800: #1b2236;
-  --tone-900: #0a0e18;
-  --tone-950: #0d1220;
-  --tone-300: #6b7690;
-  --tone-200: #9ba6bf;
-  --tone-100: #d2d9e8;
-  --ink: #edf1f8;
-  --accent-soft: #9db8ff;
+  /* Site palette. The four --c-* colours are set from the admin panel (see
+     app/layout.jsx); every other shade is mixed from them. */
+  --c-bg: #0e1320;
+  --c-surface: #151b2b;
+  --c-text: #edf1f8;
+  --c-accent: #9db8ff;
+  --tone: var(--c-bg);
+  --tone-700: var(--c-surface);
+  --tone-800: color-mix(in srgb, var(--c-surface) 88%, var(--c-text));
+  --tone-900: color-mix(in srgb, var(--c-bg) 80%, #000);
+  --tone-950: color-mix(in srgb, var(--c-bg) 90%, #000);
+  --tone-300: color-mix(in srgb, var(--c-text) 45%, var(--c-bg));
+  --tone-200: color-mix(in srgb, var(--c-text) 68%, var(--c-bg));
+  --tone-100: color-mix(in srgb, var(--c-text) 88%, var(--c-bg));
+  --ink: var(--c-text);
+  --accent-soft: var(--c-accent);
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-display: var(--font-sans);
   --font-code: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;

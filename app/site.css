@@ -31,7 +31,7 @@
 .page-head__back:hover { color: var(--pf-text); }
 .page-head h1 { max-width: 24ch; font-size: clamp(30px, 5vw, 40px); font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
 .page-head__lede { max-width: 60ch; margin: 12px 0 0; color: var(--pf-soft); font-size: 16px; line-height: 1.7; }
-.page-head__lede a { color: var(--pf-text); text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .25); text-underline-offset: 3px; }
+.page-head__lede a { color: var(--pf-text); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--c-text) 25%, transparent); text-underline-offset: 3px; }
 
 /* Smaller section titles inside a page (e.g. guide categories). */
 .sec--tight { padding-top: 48px; }
@@ -47,7 +47,7 @@
 .pf .page-content h2 { font-size: 28px; }
 .pf .page-content h3 { font-size: 22px; }
 .pf .page-content h4 { font-size: 18px; }
-.pf .page-content a { color: var(--pf-text); text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .3); text-underline-offset: 3px; transition: text-decoration-color .2s; }
+.pf .page-content a { color: var(--pf-text); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--c-text) 30%, transparent); text-underline-offset: 3px; transition: text-decoration-color .2s; }
 .pf .page-content a:hover { text-decoration-color: currentColor; }
 .pf .page-content ul,
 .pf .page-content ol { margin: 0 0 1.2em; padding-left: 1.3em; }

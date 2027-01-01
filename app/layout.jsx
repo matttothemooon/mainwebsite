@@ -4,9 +4,11 @@ import SeasonalDecor from "@/components/site/SeasonalDecor";
 import { getProfile } from "@/lib/storage";
 import { pickSeason } from "@/lib/seasons";
 
-export const viewport = {
-  themeColor: "#0e1320",
-};
+// The browser bar colour follows the background colour set in the admin panel.
+export async function generateViewport() {
+  const profile = await getProfile().catch(() => null);
+  return { themeColor: profile?.site?.colors?.bg || "#0e1320" };
+}
 
 export const metadata = {
   metadataBase: new URL("https://mattothemoon.xyz"),
@@ -33,9 +35,11 @@ export default async function RootLayout({ children }) {
   // Same request as the page's own profile read, so Next serves both from one fetch.
   const profile = await getProfile({ fresh: true }).catch(() => null);
   const { season, years } = pickSeason(new Date(), profile?.themes);
+  const c = profile?.site?.colors;
+  const colors = c ? { "--c-bg": c.bg, "--c-surface": c.surface, "--c-text": c.text, "--c-accent": c.accent } : undefined;
 
   return (
-    <html lang="en" data-season={season || undefined}>
+    <html lang="en" data-season={season || undefined} style={colors}>
       <body>
         {children}
         <SeasonalDecor season={season} years={years} />

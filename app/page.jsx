@@ -36,6 +36,15 @@ const discordProfile = (links) =>
 const size = (n) => (n >= 1024 * 1024 ? `${(n / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
 const external = (url) => (url.startsWith("/") ? {} : { target: "_blank", rel: "noopener noreferrer" });
 
+// The contact sentence, with "Discord" (or "DM on Discord") linked to the DM
+// link; if it doesn't mention Discord, the link goes after it.
+function linkDiscord(text, href) {
+  const m = text.match(/DM on Discord|Discord/i);
+  const a = (label) => <a href={href} target="_blank" rel="noopener noreferrer">{label}</a>;
+  if (!m) return <>{text} {a("Message me on Discord")}</>;
+  return <>{text.slice(0, m.index)}{a(m[0])}{text.slice(m.index + m[0].length)}</>;
+}
+
 // Bots and apps grouped by category, in the order they were added.
 function groupApps(items = []) {
   const groups = [];
@@ -64,10 +73,105 @@ export default async function Home() {
   const downloads = (profile.downloads || []).filter((d) => d.file);
   const apps = groupApps(profile.recommendations);
   const posts = publishedPosts(profile.pages);
+  const site = profile.site;
   const tools = [
-    { href: "/setup", title: "My setup", text: "My PC, peripherals and desk gear." },
+    ...site.links.map((l) => ({ href: l.url, title: l.title, text: l.text })),
     ...(profile.modServer ? [{ href: profile.modServer, title: "Mod help Discord", text: "Ask modding questions in my Discord server." }] : []),
   ];
+  const dm = discordProfile(links);
+
+  // Each homepage section, by id; the admin panel sets their order, titles
+  // and which ones show.
+  const sections = {
+    work: (title) =>
+      work.services?.length > 0 && (
+        <section key="work" id="work" className="sec" aria-labelledby="work-title">
+          <div className="sec-head">
+            <h2 id="work-title" className="sec-title">{title}</h2>
+            {work.available && <span className="sec-note"><span className="chip__dot" aria-hidden="true" /> Open to new communities</span>}
+          </div>
+          {work.intro && <p className="sec-lede">{work.intro}</p>}
+          <ServiceCards services={work.services} />
+        </section>
+      ),
+    streamers: (title) =>
+      communities.length > 0 && (
+        <section key="streamers" id="streamers" className="sec" aria-labelledby="st-title">
+          <StreamerGrid communities={communities} activeCount={active.length} title={title} />
+        </section>
+      ),
+    tools: (title) =>
+      (tools.length > 0 || downloads.length > 0) && (
+        <section key="tools" id="tools" className="sec" aria-labelledby="tools-title">
+          <h2 id="tools-title" className="sec-title">{title}</h2>
+          <ul className="rows">
+            {tools.map((t) => (
+              <li key={t.href + t.title}>
+                <a className="row" href={t.href} {...external(t.href)}>
+                  <span className="row__title">
+                    {t.title}
+                    {t.text && <span className="row__sub">{t.text}</span>}
+                  </span>
+                  <span className="row__meta" aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))}
+            {downloads.map((d) => (
+              <li key={d.id}>
+                <a className="row" href={`/files/${d.file.id}/${d.file.name}`} download={d.file.name}>
+                  <span className="row__title">
+                    {d.title}
+                    <span className="row__sub">{d.description || "My settings file."}</span>
+                  </span>
+                  <span className="row__meta">Download · {size(d.file.size)}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ),
+    apps: (title) =>
+      apps.length > 0 && (
+        <section key="apps" id="apps" className="sec" aria-labelledby="apps-title">
+          <h2 id="apps-title" className="sec-title">{title}</h2>
+          <dl className="apps">
+            {apps.map((g) => (
+              <div key={g.name}>
+                <dt>{g.name}</dt>
+                <dd>
+                  {g.items.map((r, i) => (
+                    <span key={r.name}>
+                      {i > 0 && ", "}
+                      {r.url ? (
+                        <a href={r.url} target="_blank" rel="noopener noreferrer" title={r.note || undefined}>{r.name}</a>
+                      ) : (
+                        r.name
+                      )}
+                    </span>
+                  ))}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ),
+    posts: (title) =>
+      posts.length > 0 && (
+        <section key="posts" id="posts" className="sec" aria-labelledby="posts-title">
+          <div className="sec-head">
+            <h2 id="posts-title" className="sec-title">{title}</h2>
+            {posts.length > 5 && <a className="sec-link" href="/posts">All posts</a>}
+          </div>
+          <PostList posts={profile.pages} limit={5} />
+        </section>
+      ),
+    contact: (title) => (
+      <section key="contact" id="contact" className="sec" aria-labelledby="contact-title">
+        <h2 id="contact-title" className="sec-title">{title}</h2>
+        <p className="contact-line">{linkDiscord(site.contactText, dm)}</p>
+      </section>
+    ),
+  };
 
   return (
     <div className="pf">
@@ -100,101 +204,17 @@ export default async function Home() {
             </p>
           )}
 
-          <StatsStrip stats={profileStats(profile)} />
+          {site.showStats && <StatsStrip stats={profileStats(profile)} />}
 
-          <div className="now">
-            <NowPlaying />
-          </div>
+          {site.showNowPlaying && (
+            <div className="now">
+              <NowPlaying />
+            </div>
+          )}
 
           <LiveBanner login={myLogin} />
 
-          {work.services?.length > 0 && (
-            <section id="work" className="sec" aria-labelledby="work-title">
-              <div className="sec-head">
-                <h2 id="work-title" className="sec-title">What I do</h2>
-                {work.available && <span className="sec-note"><span className="chip__dot" aria-hidden="true" /> Open to new communities</span>}
-              </div>
-              {work.intro && <p className="sec-lede">{work.intro}</p>}
-              <ServiceCards services={work.services} />
-            </section>
-          )}
-
-          {communities.length > 0 && (
-            <section id="streamers" className="sec" aria-labelledby="st-title">
-              <StreamerGrid communities={communities} activeCount={active.length} />
-            </section>
-          )}
-
-          <section id="tools" className="sec" aria-labelledby="tools-title">
-            <h2 id="tools-title" className="sec-title">Setup &amp; settings</h2>
-            <ul className="rows">
-              {tools.map((t) => (
-                <li key={t.href}>
-                  <a className="row" href={t.href} {...external(t.href)}>
-                    <span className="row__title">
-                      {t.title}
-                      <span className="row__sub">{t.text}</span>
-                    </span>
-                    <span className="row__meta" aria-hidden="true">→</span>
-                  </a>
-                </li>
-              ))}
-              {downloads.map((d) => (
-                <li key={d.id}>
-                  <a className="row" href={`/files/${d.file.id}/${d.file.name}`} download={d.file.name}>
-                    <span className="row__title">
-                      {d.title}
-                      <span className="row__sub">{d.description || "My settings file."}</span>
-                    </span>
-                    <span className="row__meta">Download · {size(d.file.size)}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          {apps.length > 0 && (
-            <section id="apps" className="sec" aria-labelledby="apps-title">
-              <h2 id="apps-title" className="sec-title">Bots &amp; apps I use</h2>
-              <dl className="apps">
-                {apps.map((g) => (
-                  <div key={g.name}>
-                    <dt>{g.name}</dt>
-                    <dd>
-                      {g.items.map((r, i) => (
-                        <span key={r.name}>
-                          {i > 0 && ", "}
-                          {r.url ? (
-                            <a href={r.url} target="_blank" rel="noopener noreferrer" title={r.note || undefined}>{r.name}</a>
-                          ) : (
-                            r.name
-                          )}
-                        </span>
-                      ))}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
-          )}
-
-          {posts.length > 0 && (
-            <section id="posts" className="sec" aria-labelledby="posts-title">
-              <div className="sec-head">
-                <h2 id="posts-title" className="sec-title">Posts</h2>
-                {posts.length > 5 && <a className="sec-link" href="/posts">All posts</a>}
-              </div>
-              <PostList posts={profile.pages} limit={5} />
-            </section>
-          )}
-
-          <section id="contact" className="sec" aria-labelledby="contact-title">
-            <h2 id="contact-title" className="sec-title">Say hi</h2>
-            <p className="contact-line">
-              The easiest way to reach me is a{" "}
-              <a href={discordProfile(links)} target="_blank" rel="noopener noreferrer">DM on Discord</a>.
-            </p>
-          </section>
+          {site.sections.filter((x) => x.show).map((x) => sections[x.id]?.(x.title))}
         </main>
 
         <SiteFooter />

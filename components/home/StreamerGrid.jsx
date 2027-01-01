@@ -13,7 +13,7 @@ function formatViewers(n) {
 
 // The "Channels I mod for" header pill and grid, with live status from
 // LiveProvider.
-export default function StreamerGrid({ communities = [], activeCount = 0 }) {
+export default function StreamerGrid({ communities = [], activeCount = 0, title = "Channels I mod for" }) {
   const channels = useLive();
 
   const info = (entry) => (channels && channels[loginOf(entry)]) || null;
@@ -27,7 +27,7 @@ export default function StreamerGrid({ communities = [], activeCount = 0 }) {
   return (
     <>
       <div className="sec-head">
-        <h2 id="st-title" className="sec-title">Channels I mod for</h2>
+        <h2 id="st-title" className="sec-title">{title}</h2>
         {liveCount > 0 ? (
           <span className="sec-live"><span className="dot" aria-hidden="true" />{liveCount} live now</span>
         ) : activeCount > 0 ? (

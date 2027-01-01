@@ -160,7 +160,7 @@ export default function AdminPanel() {
 
   useEffect(() => {
     if (state !== "ready") return;
-    const sections = ["profile", "links", "mods-active", "mods-past", "work", "pages", "gear", "downloads", "apps"]
+    const sections = ["profile", "site", "links", "mods-active", "mods-past", "work", "pages", "gear", "downloads", "apps"]
       .map((id) => document.getElementById(id))
       .filter(Boolean);
     const observer = new IntersectionObserver(
@@ -383,6 +383,9 @@ export default function AdminPanel() {
             >
               Dashboard
             </AdminNavLink>
+            <AdminNavLink href="#site" icon="palette" active={activeSection === "site"} onClick={() => setActiveSection("site")}>
+              Site look &amp; layout
+            </AdminNavLink>
             <AdminNavLink
               href="#links"
               icon="socials"
@@ -571,6 +574,8 @@ export default function AdminPanel() {
         </div>
         <SpotifyConnect info={spotifyInfo} setInfo={setSpotifyInfo} setStatus={setStatus} dirty={dirty} />
       </section>
+
+      <SiteSection profile={profile} edit={edit} />
 
       <section className="section" id="links">
         <h2 className="section__title">social links</h2>
@@ -1156,6 +1161,144 @@ function AppsSection({ profile, edit }) {
 }
 
 
+/* ---------- site look & layout ---------- */
+
+const COLOR_PRESETS = {
+  Midnight: { bg: "#0e1320", surface: "#151b2b", text: "#edf1f8", accent: "#9db8ff" },
+  Forest: { bg: "#111613", surface: "#18201b", text: "#eef2ec", accent: "#a8d5b0" },
+  Charcoal: { bg: "#141312", surface: "#1c1a18", text: "#f3ede4", accent: "#e7b66b" },
+  Black: { bg: "#0a0a0a", surface: "#141414", text: "#f2f2f2", accent: "#d4d4d4" },
+  Light: { bg: "#f7f7f5", surface: "#ffffff", text: "#1c1c1c", accent: "#3b5bdb" },
+};
+const COLOR_FIELDS = [
+  ["bg", "background"],
+  ["surface", "cards & boxes"],
+  ["text", "text"],
+  ["accent", "accent (dots, small highlights)"],
+];
+
+function SiteSection({ profile, edit }) {
+  const site = profile.site;
+  if (!site) return null;
+  const set = (change) => edit((p) => ({ ...p, site: { ...p.site, ...change } }));
+  const setColor = (key, value) => set({ colors: { ...site.colors, [key]: value } });
+  const patchSection = (i, change) =>
+    edit((p) => {
+      p.site.sections[i] = { ...p.site.sections[i], ...change };
+      return p;
+    });
+  const patchLink = (i, change) =>
+    edit((p) => {
+      p.site.links[i] = { ...p.site.links[i], ...change };
+      return p;
+    });
+  const c = site.colors;
+  const mix = (a, b, pct) => `color-mix(in srgb, ${a} ${pct}%, ${b})`;
+
+  return (
+    <section className="section" id="site">
+      <h2 className="section__title">site look &amp; layout</h2>
+
+      <h3 className="site-sub">colours</h3>
+      <div className="site-presets">
+        {Object.entries(COLOR_PRESETS).map(([name, preset]) => (
+          <button key={name} type="button" className="btn site-preset" onClick={() => set({ colors: { ...preset } })}>
+            <span className="site-preset__swatch" style={{ background: preset.bg, borderColor: preset.surface }}>
+              <span style={{ background: preset.accent }} />
+            </span>
+            {name}
+          </button>
+        ))}
+      </div>
+      <div className="site-colors">
+        <div className="grid">
+          {COLOR_FIELDS.map(([key, label]) => (
+            <div className="field" key={key}>
+              <label htmlFor={`f-color-${key}`}>{label}</label>
+              <div className="site-color">
+                <input id={`f-color-${key}`} type="color" value={c[key]} onChange={(e) => setColor(key, e.target.value)} />
+                <input
+                  type="text"
+                  value={c[key]}
+                  maxLength={7}
+                  aria-label={`${label} hex`}
+                  onChange={(e) => /^#[0-9a-f]{6}$/i.test(e.target.value) && setColor(key, e.target.value.toLowerCase())}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="site-preview" style={{ background: c.bg, color: c.text }} aria-label="Preview">
+          <div className="site-preview__top" style={{ color: c.text }}>
+            <b>{site.brand}</b>
+            <span style={{ color: mix(c.text, c.bg, 68) }}>9:41 PM</span>
+          </div>
+          <b className="site-preview__name">{profile.name}</b>
+          <span style={{ color: mix(c.text, c.bg, 88) }}>{profile.bio || "Your bio"}</span>
+          <div className="site-preview__card" style={{ background: c.surface, borderColor: mix(c.text, "transparent", 10) }}>
+            <span className="site-preview__dot" style={{ background: c.accent }} />
+            <span>
+              <b>A section row</b>
+              <br />
+              <span style={{ color: mix(c.text, c.bg, 68) }}>Grey helper text</span>
+            </span>
+          </div>
+          <span style={{ textDecoration: "underline", textDecorationColor: mix(c.text, "transparent", 25) }}>A link</span>
+        </div>
+      </div>
+
+      <h3 className="site-sub">homepage sections</h3>
+      <p className="hint">Tick to show, rename, and use the arrows to change the order.</p>
+      {site.sections.map((sec, i) => (
+        <div className="site-section-row" key={sec.id}>
+          <input type="checkbox" checked={sec.show} aria-label={`show ${sec.title}`} onChange={(e) => patchSection(i, { show: e.target.checked })} />
+          <input type="text" value={sec.title} maxLength={60} aria-label="section title" onChange={(e) => patchSection(i, { title: e.target.value })} />
+          <span className="hint">{sec.id}</span>
+          <button className="btn btn--icon" title="move up" onClick={() => edit((p) => ({ ...p, site: { ...p.site, sections: move(p.site.sections, i, -1) } }))}>↑</button>
+          <button className="btn btn--icon" title="move down" onClick={() => edit((p) => ({ ...p, site: { ...p.site, sections: move(p.site.sections, i, 1) } }))}>↓</button>
+        </div>
+      ))}
+
+      <h3 className="site-sub">top of the page</h3>
+      <div className="site-toggles">
+        <label className="page-editor__published"><input type="checkbox" checked={site.showStats} onChange={(e) => set({ showStats: e.target.checked })} /> stats line (years, followers, communities)</label>
+        <label className="page-editor__published"><input type="checkbox" checked={site.showNowPlaying} onChange={(e) => set({ showNowPlaying: e.target.checked })} /> now playing / game status</label>
+        <label className="page-editor__published"><input type="checkbox" checked={site.showClock} onChange={(e) => set({ showClock: e.target.checked })} /> date &amp; time in the top bar</label>
+      </div>
+
+      <h3 className="site-sub">setup &amp; settings links</h3>
+      <p className="hint">Rows at the top of that section (your settings downloads are listed after them).</p>
+      {site.links.map((l, i) => (
+        <div className="entry" key={i}>
+          <div className="entry__head">
+            <span className="entry__title">{l.title || "(new link)"}</span>
+            <div className="entry__actions">
+              <button className="btn btn--icon" title="move up" onClick={() => edit((p) => ({ ...p, site: { ...p.site, links: move(p.site.links, i, -1) } }))}>↑</button>
+              <button className="btn btn--icon" title="move down" onClick={() => edit((p) => ({ ...p, site: { ...p.site, links: move(p.site.links, i, 1) } }))}>↓</button>
+              <button className="btn btn--icon btn--danger" title="remove" onClick={() => edit((p) => ({ ...p, site: { ...p.site, links: p.site.links.filter((_, j) => j !== i) } }))}>×</button>
+            </div>
+          </div>
+          <div className="grid">
+            <Field label="title" value={l.title} onChange={(e) => patchLink(i, { title: e.target.value })} maxLength={60} />
+            <Field label="link" value={l.url} onChange={(e) => patchLink(i, { url: e.target.value })} maxLength={500} placeholder="/setup or https://" />
+            <Field label="one line about it" value={l.text} onChange={(e) => patchLink(i, { text: e.target.value })} maxLength={160} full />
+          </div>
+        </div>
+      ))}
+      <button className="btn" disabled={site.links.length >= 12} onClick={() => edit((p) => ({ ...p, site: { ...p.site, links: [...p.site.links, { title: "", text: "", url: "" }] } }))}>
+        + add link
+      </button>
+
+      <h3 className="site-sub">text</h3>
+      <div className="grid">
+        <Field label="site name (top bar and footer)" value={site.brand} onChange={(e) => set({ brand: e.target.value })} maxLength={40} />
+        <Field label="footer text (empty hides it)" value={site.footer} onChange={(e) => set({ footer: e.target.value })} maxLength={80} />
+        <Field label="contact sentence (the word Discord becomes your DM link)" value={site.contactText} onChange={(e) => set({ contactText: e.target.value })} maxLength={200} full />
+      </div>
+    </section>
+  );
+}
+
 /* ---------- spotify ---------- */
 
 function SpotifyConnect({ info, setInfo, setStatus, dirty }) {
@@ -1244,6 +1387,7 @@ function AdminIcon({ name }) {
     socials: <><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.7 10.7 6.6-4.4m-6.6 7 6.6 4.4" /></>,
     mods: <><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="10" cy="7" r="4" /><path d="M20 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8" /></>,
     guides: <><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" /></>,
+    palette: <><circle cx="12" cy="12" r="9" /><circle cx="8" cy="10" r="1.2" /><circle cx="12" cy="7.5" r="1.2" /><circle cx="16" cy="10" r="1.2" /><path d="M12 21a2.5 2.5 0 0 1 0-5h2a3 3 0 0 0 3-3" /></>,
     download: <><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></>,
     apps: <><rect x="4" y="4" width="7" height="7" rx="1.5" /><rect x="13" y="4" width="7" height="7" rx="1.5" /><rect x="4" y="13" width="7" height="7" rx="1.5" /><rect x="13" y="13" width="7" height="7" rx="1.5" /></>,
     gear: <><circle cx="12" cy="12" r="3" /><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.4-2.4L7.3 15a8 8 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a8 8 0 0 1-.1 2Z" /></>,
