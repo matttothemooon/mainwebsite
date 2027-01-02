@@ -1170,6 +1170,7 @@ const COLOR_PRESETS = {
   Black: { bg: "#0a0a0a", surface: "#141414", text: "#f2f2f2", accent: "#d4d4d4" },
   Light: { bg: "#f7f7f5", surface: "#ffffff", text: "#1c1c1c", accent: "#3b5bdb" },
   Cream: { bg: "#fff9db", surface: "#f0e9c6", text: "#58615b", accent: "#8a9a5b" },
+  Clipzy: { bg: "#08080a", surface: "#111114", text: "#f4f4f6", accent: "#2f7047" },
 };
 const COLOR_FIELDS = [
   ["bg", "background"],
