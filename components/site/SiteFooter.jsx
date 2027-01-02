@@ -1,4 +1,5 @@
 import { getProfile } from "@/lib/storage";
+import Year from "./Year";
 
 const NAV = { work: "Work", streamers: "Channels", music: "Music", tools: "Setup", apps: "Apps", posts: "Posts" };
 const titleCase = (s) => s.replace(/\b\w/g, (c) => c.toUpperCase());
@@ -16,8 +17,7 @@ function linkDiscord(text, href) {
 // The dark footer under the page: a handwritten thank-you, the contact line,
 // links to the sections and elsewhere, and the footer text.
 export default async function SiteFooter() {
-  const { site, links = [], pages = [] } = await getProfile().catch(() => ({}));
-  const brand = site?.brand || "mattothemoon";
+  const { name, site, links = [], pages = [] } = await getProfile().catch(() => ({}));
   const hasPosts = pages.some((p) => p.published);
   const sections = (site?.sections || []).filter((x) => x.show && NAV[x.id] && (x.id !== "posts" || hasPosts));
   const contact = site?.sections?.find((x) => x.id === "contact");
@@ -50,7 +50,7 @@ export default async function SiteFooter() {
         </div>
       </div>
       <p className="pf-foot__base">
-        ©{brand.toUpperCase()} {new Date().getFullYear()}
+        © {name || "Matt"} <Year initial={new Date().getFullYear()} />
         {site?.footer ? ` · ${site.footer}` : ""}
       </p>
     </footer>
