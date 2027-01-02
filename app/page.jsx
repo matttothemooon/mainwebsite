@@ -15,6 +15,7 @@ import { publishedPosts, formatDate } from "@/components/PostList";
 import { getLiveStatus, ownLogin, profileLogins } from "@/lib/twitch";
 import { withLiveFollowers } from "@/lib/twitchAuth";
 import { profileStats } from "@/lib/profileStats";
+import { getCheckins, leaderboard } from "@/lib/checkins";
 
 // The whole site on one page, as a grid of tiles. The content comes from the
 // profile, and the admin panel sets the tiles' order, titles and which show.
@@ -80,6 +81,7 @@ export default async function Home() {
   const downloads = (profile.downloads || []).filter((d) => d.file);
   const apps = groupApps(profile.recommendations);
   const posts = publishedPosts(profile.pages);
+  const checkins = site.sections.some((x) => x.id === "checkins" && x.show) ? leaderboard(await getCheckins()) : [];
   const tools = [
     ...site.links.map((l) => ({ href: l.url, title: l.title, text: l.text })),
     ...(profile.modServer ? [{ href: profile.modServer, title: "Mod help Discord", text: "Ask modding questions in my Discord server." }] : []),
@@ -115,6 +117,21 @@ export default async function Home() {
       site.showNowPlaying && (
         <Tile key="music" id="music" title={title}>
           <MusicTile />
+        </Tile>
+      ),
+    checkins: (title) =>
+      checkins.length > 0 && (
+        <Tile key="checkins" id="checkins" title={title}>
+          <p className="tile__note">most channel-point check-ins on my stream · type <code>!getcheckins</code> in chat</p>
+          <ol className="board">
+            {checkins.map((u) => (
+              <li key={u.id} className={u.rank <= 3 ? `board--top board--${u.rank}` : undefined}>
+                <span className="board__rank">{u.rank}</span>
+                <a className="board__name" href={`https://twitch.tv/${u.login}`} target="_blank" rel="noopener noreferrer">{u.name}</a>
+                <span className="board__count">{u.count.toLocaleString("en-US")}</span>
+              </li>
+            ))}
+          </ol>
         </Tile>
       ),
     tools: (title) =>
