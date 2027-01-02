@@ -25,15 +25,15 @@ export default function Clock({ timeZone = "" }) {
   const opts = timeZone ? { timeZone } : {};
   let date, time;
   try {
-    date = now.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", ...opts });
-    time = now.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", ...opts });
+    date = now.toLocaleDateString("en-GB", { weekday: "long", day: "2-digit", month: "short", ...opts });
+    time = now.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", ...opts }).toLowerCase();
   } catch {
-    date = now.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
-    time = now.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+    date = now.toLocaleDateString("en-GB", { weekday: "long", day: "2-digit", month: "short" });
+    time = now.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }).toLowerCase();
   }
   return (
     <time className="clock" dateTime={now.toISOString()} title={timeZone ? `My time (${timeZone.replace(/_/g, " ")})` : "Your local time"}>
-      <span className="clock__date">{date} · </span>
+      <span className="clock__date">{date}</span>
       {time}
     </time>
   );

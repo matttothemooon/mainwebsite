@@ -1169,6 +1169,7 @@ const COLOR_PRESETS = {
   Charcoal: { bg: "#141312", surface: "#1c1a18", text: "#f3ede4", accent: "#e7b66b" },
   Black: { bg: "#0a0a0a", surface: "#141414", text: "#f2f2f2", accent: "#d4d4d4" },
   Light: { bg: "#f7f7f5", surface: "#ffffff", text: "#1c1c1c", accent: "#3b5bdb" },
+  Cream: { bg: "#fff9db", surface: "#f0e9c6", text: "#58615b", accent: "#8a9a5b" },
 };
 const COLOR_FIELDS = [
   ["bg", "background"],
@@ -1289,8 +1290,33 @@ function SiteSection({ profile, edit }) {
         + add link
       </button>
 
+      <h3 className="site-sub">right now note</h3>
+      <div className="grid">
+        <div className="field grid--full">
+          <label htmlFor="f-right-now">what you&apos;re up to (handwritten note on the homepage; empty hides it)</label>
+          <textarea
+            id="f-right-now"
+            rows={3}
+            maxLength={280}
+            value={site.rightNow?.text || ""}
+            placeholder="modding a few big streams this month..."
+            onChange={(e) => set({ rightNow: { ...site.rightNow, text: e.target.value } })}
+          />
+        </div>
+        <div className="field">
+          <label htmlFor="f-right-now-date">last updated</label>
+          <input
+            id="f-right-now-date"
+            type="month"
+            value={site.rightNow?.updated?.slice(0, 7) || ""}
+            onChange={(e) => set({ rightNow: { ...site.rightNow, updated: e.target.value } })}
+          />
+        </div>
+      </div>
+
       <h3 className="site-sub">text</h3>
       <div className="grid">
+        <Field label='big heading before your name (e.g. "my name is")' value={site.heroPrefix ?? ""} onChange={(e) => set({ heroPrefix: e.target.value })} maxLength={40} full />
         <Field label="site name (top bar and footer)" value={site.brand} onChange={(e) => set({ brand: e.target.value })} maxLength={40} />
         <Field label="footer text (empty hides it)" value={site.footer} onChange={(e) => set({ footer: e.target.value })} maxLength={80} />
         <Field label="contact sentence (the word Discord becomes your DM link)" value={site.contactText} onChange={(e) => set({ contactText: e.target.value })} maxLength={200} full />

@@ -3,6 +3,11 @@ import "./seasons.css";
 import SeasonalDecor from "@/components/site/SeasonalDecor";
 import { getProfile } from "@/lib/storage";
 import { pickSeason } from "@/lib/seasons";
+import { Fraunces, Caveat } from "next/font/google";
+
+// A serif for headings and a handwriting font for the notes and footer.
+const serif = Fraunces({ subsets: ["latin"], style: ["normal", "italic"], weight: ["400", "600", "800"], variable: "--font-serif", display: "swap" });
+const hand = Caveat({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-hand", display: "swap" });
 
 // The browser bar colour follows the background colour set in the admin panel.
 export async function generateViewport() {
@@ -39,7 +44,7 @@ export default async function RootLayout({ children }) {
   const colors = c ? { "--c-bg": c.bg, "--c-surface": c.surface, "--c-text": c.text, "--c-accent": c.accent } : undefined;
 
   return (
-    <html lang="en" data-season={season || undefined} style={colors}>
+    <html lang="en" className={`${serif.variable} ${hand.variable}`} data-season={season || undefined} style={colors}>
       <body>
         {children}
         <SeasonalDecor season={season} years={years} />

@@ -1,5 +1,6 @@
 import "@/app/home.css";
 import "@/app/site.css";
+import "@/app/bento.css";
 import TopNav from "./TopNav";
 import SiteFooter from "./SiteFooter";
 
@@ -7,9 +8,11 @@ import SiteFooter from "./SiteFooter";
 // and footer.
 export default function SiteShell({ children }) {
   return (
-    <div className="pf">
-      <TopNav />
-      <main className="pf-col pf-page">{children}</main>
+    <div className="pf pf--bento">
+      <div className="sheet">
+        <TopNav />
+        <main className="pf-col pf-page">{children}</main>
+      </div>
       <SiteFooter />
     </div>
   );

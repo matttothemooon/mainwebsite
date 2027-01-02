@@ -35,7 +35,6 @@
 
 /* Smaller section titles inside a page (e.g. guide categories). */
 .sec--tight { padding-top: 48px; }
-.sec-count { margin-left: 10px; color: var(--pf-muted); font-family: var(--font-sans), sans-serif; font-size: 15px; font-weight: 500; letter-spacing: 0; }
 
 /* ---------- guide text (components/PageContent) ---------- */
 .pf .page-content { max-width: 68ch; margin-top: 40px; color: var(--pf-soft); font-size: 17px; line-height: 1.75; }
@@ -75,7 +74,3 @@
   .pf-page { padding-top: 16px; }
 }
 
-/* Footer links. */
-.pf-foot__links { display: inline-flex; align-items: center; gap: 16px; }
-.pf-foot__links a { color: var(--pf-soft); transition: color .2s; }
-.pf-foot__links a:hover { color: var(--ink); }
