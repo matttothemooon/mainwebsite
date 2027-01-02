@@ -274,26 +274,61 @@
     "anniversary": "",
     "since": null
   },
+  "site": {
+    "brand": "mattothemoon",
+    "colors": {
+      "bg": "#0a0a0a",
+      "surface": "#141414",
+      "text": "#f2f2f2",
+      "accent": "#d4d4d4"
+    },
+    "sections": [
+      {
+        "id": "work",
+        "title": "What I do",
+        "show": true
+      },
+      {
+        "id": "streamers",
+        "title": "Channels I mod for",
+        "show": true
+      },
+      {
+        "id": "tools",
+        "title": "Setup & settings",
+        "show": true
+      },
+      {
+        "id": "apps",
+        "title": "Bots & apps I use",
+        "show": true
+      },
+      {
+        "id": "posts",
+        "title": "Posts",
+        "show": true
+      },
+      {
+        "id": "contact",
+        "title": "Say hi",
+        "show": true
+      }
+    ],
+    "showStats": true,
+    "showNowPlaying": true,
+    "showClock": true,
+    "links": [
+      {
+        "title": "My setup",
+        "text": "My PC, peripherals and desk gear.",
+        "url": "/setup"
+      }
+    ],
+    "contactText": "The easiest way to reach me is a DM on Discord.",
+    "footer": "mattothemoon.xyz"
+  },
   "timezone": "America/New_York",
   "downloads": [
-    {
-      "id": "chatterino",
-      "title": "Chatterino settings",
-      "description": "My Chatterino setup: highlights, filters, mod buttons and layout.",
-      "steps": "Close Chatterino.\nOpen your Chatterino settings folder:\n- Windows: press Win+R and enter %APPDATA%\\Chatterino2\\Settings\n- macOS: ~/Library/Application Support/chatterino/Settings\n- Linux: ~/.local/share/chatterino/Settings\nBack up your own settings.json, then replace it with this one.\nOpen Chatterino again.",
-      "file": {
-        "id": "423f505d40",
-        "name": "jilchat-chatterino-settings-2026-11-27.json",
-        "size": 97211
-      }
-    },
-    {
-      "id": "ffz",
-      "title": "FrankerFaceZ settings",
-      "description": "My FFZ setup for modding on Twitch in the browser.",
-      "steps": "Open Twitch with FrankerFaceZ installed.\nOpen the FFZ Control Center (the FFZ icon above chat).\nGo to Data Management > Backup and Restore.\nChoose Restore and pick this file.",
-      "file": null
-    },
     {
       "id": "p2inke8e",
       "title": "FFZ Settings",
