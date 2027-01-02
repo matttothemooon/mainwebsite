@@ -69,6 +69,7 @@ export default async function Home() {
   const links = profile.links || [];
   // The Discord profile link is used for "DM me"; the links show the server.
   const socials = links.filter((l) => !/discord\.com\/users\//i.test(l.url));
+  const dm = links.find((l) => /discord\.com\/users\/\d+/.test(l.url))?.url || "https://discord.com/users/436300903927119873";
   const myLogin = ownLogin(profile);
   const liveChannels = await getLiveStatus(profileLogins(profile));
   const work = profile.work || { services: [] };
@@ -98,6 +99,10 @@ export default async function Home() {
               </div>
             ))}
           </div>
+          <p className="tile__ask">got a community that could use a hand?</p>
+          <a className="tile__cta" href={dm} target="_blank" rel="noopener noreferrer">
+            DM me on Discord to work together <span aria-hidden="true">→</span>
+          </a>
         </Tile>
       ),
     streamers: (title) =>

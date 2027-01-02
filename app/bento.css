@@ -55,6 +55,23 @@ body:has(.pf--bento) { background: var(--c-text); }
   text-transform: lowercase;
 }
 .tile__title a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+/* "What I do" ends on a DM link, at the bottom of the box. */
+.tile--work { display: flex; flex-direction: column; }
+.tile__cta {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--tone) !important;
+  font-size: 14px;
+  font-weight: 600;
+  transition: transform .15s;
+}
+.tile--work .work-cols { margin-bottom: 24px; }
+.tile__ask { margin: auto 0 12px; color: var(--ink); font-family: var(--font-serif), Georgia, serif; font-size: 24px; font-style: italic; line-height: 1.2; }
+.tile__ask + .tile__cta { margin-top: 0; }
+.tile__cta:hover { transform: translateY(-2px); }
 .tile__note { display: inline-flex; align-items: center; gap: 8px; margin: -6px 0 16px; color: var(--pf-soft); font-size: 14px; }
 
 /* about */
@@ -147,6 +164,16 @@ a.polaroid:hover { transform: rotate(0deg) translateY(-4px); }
 .vinyl__label { color: var(--pf-muted); font-family: var(--font-serif), Georgia, serif; font-size: 13px; font-style: italic; }
 .vinyl__title { margin-top: 2px; color: var(--ink); font-family: var(--font-serif), Georgia, serif; font-size: 20px; font-weight: 600; line-height: 1.2; }
 .vinyl__artist { color: var(--pf-soft); font-family: var(--font-serif), Georgia, serif; font-size: 14px; font-style: italic; }
+/* the last few songs under the record */
+.recent-songs { display: grid; gap: 6px; margin: 20px 0 0; padding: 16px 0 0; border-top: 1px solid var(--pf-line); list-style: none; }
+.recent-songs a { display: flex; align-items: center; gap: 12px; padding: 4px; border-radius: 10px; transition: background .15s; }
+.recent-songs a:hover { background: var(--tone); }
+.recent-songs img, .recent-songs__blank { flex: none; width: 40px; height: 40px; border-radius: 4px; background: var(--tone-800); object-fit: cover; }
+.recent-songs__text { display: flex; flex-direction: column; min-width: 0; }
+.recent-songs__text b, .recent-songs__text span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.recent-songs__text b { color: var(--ink); font-family: var(--font-serif), Georgia, serif; font-size: 15px; font-weight: 600; }
+.recent-songs__text span { color: var(--pf-soft); font-size: 12px; }
+
 .vinyl__empty { margin: 0; color: var(--pf-muted); font-style: italic; }
 
 /* setup & settings rows */
@@ -191,4 +218,14 @@ a.polaroid:hover { transform: rotate(0deg) translateY(-4px); }
   .tile__title { font-size: 28px; }
   .polaroid { width: 104px; }
   .polaroid__img { width: 90px; height: 90px; }
+}
+
+/* Channels: the polaroids sit in the middle when the music box next to
+   them is taller. */
+@media (min-width: 901px) {
+  .tile--streamers { display: flex; flex-direction: column; }
+  .tile--streamers .polaroids { margin-block: auto; gap: 26px 16px; }
+  .tile--streamers .polaroids__past { margin-bottom: 4px; }
+  .pf .tile--streamers .polaroid { width: 132px; padding: 8px 8px 10px; }
+  .tile--streamers .polaroid__img { width: 116px; height: 116px; }
 }

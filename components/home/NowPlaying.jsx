@@ -26,10 +26,11 @@ function useSpotify() {
           if (cancelled || !d || d.connected === false) return;
           const t = d.track;
           if (!t) return setNow(null);
+          const recent = d.recent || [];
           setNow(
             d.playing
-              ? { ...t, playing: true, start: Date.now() - d.progressMs, end: Date.now() - d.progressMs + t.durationMs }
-              : { ...t, playing: false, playedAt: d.playedAt }
+              ? { ...t, playing: true, recent, start: Date.now() - d.progressMs, end: Date.now() - d.progressMs + t.durationMs }
+              : { ...t, playing: false, recent, playedAt: d.playedAt }
           );
         })
         .catch(() => {});
@@ -56,6 +57,8 @@ function useSong() {
       title: lanyard.song,
       artist: lanyard.artist?.replace(/;/g, ","),
       art: lanyard.album_art_url || "",
+      cover: lanyard.album_art_url || "",
+      recent: api?.recent || [],
       url: lanyard.track_id ? `https://open.spotify.com/track/${lanyard.track_id}` : "",
     };
   }
@@ -67,23 +70,42 @@ export function MusicTile() {
   const song = useSong();
   if (!song) return <p className="vinyl__empty">Nothing played yet.</p>;
   const Tag = song.url ? "a" : "div";
+  const art = song.cover || song.art;
   return (
-    <Tag className={`vinyl${song.playing ? " is-playing" : ""}`} {...(song.url ? { href: song.url, target: "_blank", rel: "noopener noreferrer" } : {})}>
-      <span className="vinyl__stack" aria-hidden="true">
-        <span className="vinyl__disc" />
-        <span className="vinyl__cover">
-          {song.art ? (
-            // eslint-disable-next-line @next/next/no-img-element -- album art URL
-            <img src={song.art} alt="" width="160" height="160" />
-          ) : (
-            <svg viewBox="0 0 24 24"><path d={SPOTIFY} /></svg>
-          )}
+    <>
+      <Tag className={`vinyl${song.playing ? " is-playing" : ""}`} {...(song.url ? { href: song.url, target: "_blank", rel: "noopener noreferrer" } : {})}>
+        <span className="vinyl__stack" aria-hidden="true">
+          <span className="vinyl__disc" />
+          <span className="vinyl__cover">
+            {art ? (
+              // eslint-disable-next-line @next/next/no-img-element -- album art URL
+              <img src={art} alt="" width="160" height="160" />
+            ) : (
+              <svg viewBox="0 0 24 24"><path d={SPOTIFY} /></svg>
+            )}
+          </span>
         </span>
-      </span>
-      <span className="vinyl__label">{song.playing ? "playing now" : `played last${song.playedAt ? ` · ${ago(song.playedAt)}` : ""}`}</span>
-      <strong className="vinyl__title">{song.title}</strong>
-      {song.artist && <span className="vinyl__artist">{song.artist}</span>}
-    </Tag>
+        <span className="vinyl__label">{song.playing ? "playing now" : `played last${song.playedAt ? ` · ${ago(song.playedAt)}` : ""}`}</span>
+        <strong className="vinyl__title">{song.title}</strong>
+        {song.artist && <span className="vinyl__artist">{song.artist}</span>}
+      </Tag>
+      {song.recent?.length > 0 && (
+        <ul className="recent-songs" aria-label="Played before">
+          {song.recent.map((t) => (
+            <li key={t.url || t.title}>
+              <a href={t.url} target="_blank" rel="noopener noreferrer">
+                {/* eslint-disable-next-line @next/next/no-img-element -- album art URL */}
+                {t.art ? <img src={t.art} alt="" width="40" height="40" loading="lazy" /> : <span className="recent-songs__blank" />}
+                <span className="recent-songs__text">
+                  <b>{t.title}</b>
+                  <span>{t.artist}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
   );
 }
 
