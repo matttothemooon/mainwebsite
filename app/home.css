@@ -177,6 +177,8 @@ a.card:hover { border-color: color-mix(in srgb, var(--c-text) 30%, transparent);
 }
 @media (max-width: 640px) {
   .clock__date { display: none; }
+  /* Just the name and the time on phones; the footer has the section links. */
+  .topnav__links a:not(.topnav__brand) { display: none; }
   .pf-foot { padding: 56px 20px 24px; }
   .pf-foot__cols { gap: 36px; }
 }

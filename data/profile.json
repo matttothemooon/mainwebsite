@@ -1,7 +1,7 @@
 {
   "name": "Matt",
   "bio": "community mod & streamer.",
-  "about": "Hi, I'm Matthew, the person behind MattToTheMoon. For over {years} years, I've moderated Twitch chats and Discord communities in English for companies and some of the biggest streamers, from daily streams to major events.",
+  "about": "Hey, I'm Matthew. I've been modding Twitch chats and running Discord servers for {years} years, from small daily streams to big events. When I'm not in chat I'm streaming, tinkering with this site, or listening to way too much Adele.",
   "pages": [],
   "links": [
     {
@@ -325,7 +325,11 @@
       }
     ],
     "contactText": "The easiest way to reach me is a DM on Discord.",
-    "footer": "mattothemoon.xyz"
+    "footer": "mattothemoon.xyz",
+    "rightNow": {
+      "text": "rebuilding my website (again) and modding a few streams.",
+      "updated": "2027-01"
+    }
   },
   "timezone": "America/New_York",
   "downloads": [

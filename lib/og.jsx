@@ -1,25 +1,34 @@
-// Shared look for the link-preview images (Discord, X, iMessage...): plain
-// dark background, big white title, small grey labels.
+// Shared look for the link-preview images (Discord, X, iMessage...): the
+// site's colours from the admin panel, a big serif title like the homepage
+// heading, and the site name along the bottom.
 import { ImageResponse } from "next/og";
+import { getProfile } from "./storage.js";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
-// Inter for the previews (the built-in font spaces words oddly and has no
-// bold). Fetched once per server; if Google Fonts can't be reached the
-// previews still render with the built-in font.
+// Fraunces (the site's serif) and Inter, fetched once per server. If Google
+// Fonts can't be reached the previews still render with the built-in font.
 let fontsPromise;
+async function ttf(family) {
+  const css = await fetch(`https://fonts.googleapis.com/css2?family=${family}`, {
+    // An old browser name makes Google send plain TTF files, which next/og reads.
+    headers: { "User-Agent": "Mozilla/4.0" },
+  }).then((r) => r.text());
+  // One @font-face per style: read its style and weight along with the file.
+  const faces = [...css.matchAll(/@font-face\s*\{([^}]*)\}/g)].map((m) => ({
+    style: /font-style:\s*italic/.test(m[1]) ? "italic" : "normal",
+    weight: Number(m[1].match(/font-weight:\s*(\d+)/)?.[1] || 400),
+    url: m[1].match(/src: url\((https:[^)]+\.ttf)\)/)?.[1],
+  })).filter((f) => f.url);
+  if (!faces.length) throw new Error(`no fonts for ${family}`);
+  return Promise.all(faces.map(async (f) => ({ ...f, data: await fetch(f.url).then((r) => r.arrayBuffer()) })));
+}
 function loadFonts() {
   fontsPromise ||= (async () => {
-    const css = await fetch("https://fonts.googleapis.com/css2?family=Inter:wght@400;700", {
-      // An old browser name makes Google send plain TTF files, which next/og reads.
-      headers: { "User-Agent": "Mozilla/4.0" },
-    }).then((r) => r.text());
-    const urls = [...css.matchAll(/src: url\((https:[^)]+\.ttf)\)/g)].map((m) => m[1]);
-    if (urls.length < 2) throw new Error("font list changed");
-    const [regular, bold] = await Promise.all(urls.slice(0, 2).map((u) => fetch(u).then((r) => r.arrayBuffer())));
+    const [inter, serif] = await Promise.all([ttf("Inter:wght@400"), ttf("Fraunces:ital,wght@0,800;1,600")]);
     return [
-      { name: "Inter", data: regular, weight: 400, style: "normal" },
-      { name: "Inter", data: bold, weight: 700, style: "normal" },
+      ...inter.map((f) => ({ name: "Inter", data: f.data, weight: f.weight, style: f.style })),
+      ...serif.map((f) => ({ name: "Fraunces", data: f.data, weight: f.weight, style: f.style })),
     ];
   })().catch((err) => {
     console.error("OG fonts unavailable:", err.message);
@@ -30,11 +39,24 @@ function loadFonts() {
 }
 
 const clip = (s, n) => (s && s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s || "");
+// a mixed with b, like CSS color-mix: pct of a.
+function mix(a, b, pct) {
+  const n = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const [x, y] = [n(a), n(b)];
+  return `#${x.map((v, i) => Math.round(v * pct + y[i] * (1 - pct)).toString(16).padStart(2, "0")).join("")}`;
+}
+const FALLBACK = { bg: "#0e1320", surface: "#151b2b", text: "#edf1f8", accent: "#9db8ff" };
 
-// eyebrow: small grey line above the title; title: the big text; subtitle: one muted line;
-export async function ogImage({ eyebrow = "", title = "mattothemoon", subtitle = "" } = {}) {
-  const t = clip(title, 70);
-  const titleSize = t.length > 40 ? 64 : t.length > 22 ? 80 : 104;
+// title: the big text; italic: an optional last part in italics (the name on
+// the homepage); eyebrow: a small line above; subtitle: one line below.
+export async function ogImage({ eyebrow = "", title = "", italic = "", subtitle = "" } = {}) {
+  const [profile, fonts] = await Promise.all([getProfile().catch(() => null), loadFonts()]);
+  const c = profile?.site?.colors || FALLBACK;
+  const brand = profile?.site?.brand || "mattothemoon";
+  const t = clip(title, 60);
+  const length = t.length + italic.length;
+  const titleSize = length > 40 ? 68 : length > 22 ? 88 : 108;
+  const muted = mix(c.text, c.bg, 0.65);
 
   return new ImageResponse(
     <div
@@ -46,38 +68,24 @@ export async function ogImage({ eyebrow = "", title = "mattothemoon", subtitle =
         flexDirection: "column",
         justifyContent: "center",
         padding: "0 90px",
-        background: "#0e1320",
-        color: "#edf1f8",
+        background: c.bg,
+        color: c.text,
         fontFamily: "Inter, sans-serif",
       }}
     >
-      {eyebrow && (
-        <div style={{ display: "flex", color: "#9ba6bf", fontSize: 28, marginBottom: 16 }}>{clip(eyebrow, 40)}</div>
-      )}
-      <div
-        style={{
-          display: "flex",
-          maxWidth: 1000,
-          fontSize: titleSize,
-          fontWeight: 700,
-          letterSpacing: -1,
-          lineHeight: 1.1,
-          color: "#edf1f8",
-        }}
-      >
+      <div style={{ position: "absolute", top: 48, left: 90, display: "flex", fontSize: 24, fontWeight: 400, letterSpacing: 1, color: muted }}>
+        ©{brand.toUpperCase()}
+      </div>
+      {eyebrow && <div style={{ display: "flex", color: muted, fontSize: 28, marginBottom: 14 }}>{clip(eyebrow, 40)}</div>}
+      <div style={{ display: "flex", flexWrap: "wrap", maxWidth: 1020, fontFamily: "Fraunces, serif", fontSize: titleSize, fontWeight: 800, letterSpacing: -2, lineHeight: 1.05 }}>
         {t}
+        {italic && <span style={{ marginLeft: t ? 24 : 0, fontStyle: "italic", fontWeight: 600 }}>{italic}</span>}
       </div>
       {subtitle && (
-        <div style={{ display: "flex", marginTop: 22, maxWidth: 980, color: "#d2d9e8", fontSize: 32, lineHeight: 1.35 }}>
-          {clip(subtitle, 110)}
-        </div>
+        <div style={{ display: "flex", marginTop: 24, maxWidth: 980, color: muted, fontSize: 32, lineHeight: 1.35 }}>{clip(subtitle, 110)}</div>
       )}
-
-      <div style={{ position: "absolute", left: 90, right: 90, bottom: 44, display: "flex", justifyContent: "space-between", borderTop: "1px solid rgba(255,255,255,0.2)", paddingTop: 22 }}>
-        <span style={{ color: "#edf1f8", fontSize: 28, fontWeight: 700 }}>mattothemoon</span>
-        <span style={{ color: "#9ba6bf", fontSize: 24 }}>mattothemoon.xyz</span>
-      </div>
+      <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 14, display: "flex", background: c.text }} />
     </div>,
-    { ...OG_SIZE, fonts: await loadFonts() }
+    { ...OG_SIZE, fonts }
   );
 }
